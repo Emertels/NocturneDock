@@ -14,6 +14,10 @@
 A modern, lightweight, fully portable, and highly customizable desktop dock for Windows, built with **C# / WPF (.NET 9)**. Designed with an elegant dark aesthetic, multi-dock support, pinned shortcuts, digital clock, integrated recycle bin, dynamic cursor effects, SHA-validated manifest backups, and native translation into **12 languages**.
 
 <p align="center">
+  <img src="assets/screenshots/nocturne-dock-showcase.jpg" alt="Nocturne Dock Desktop Showcase with Multi-Dock Setup" width="85%">
+</p>
+
+<p align="center">
   <img src="assets/screenshots/settings-general.png" alt="Nocturne Dock settings" width="32%" />
   <img src="assets/screenshots/settings-about.png" alt="About Nocturne Dock" width="32%" />
   <img src="assets/screenshots/dock-context-menu.png" alt="Dock context menu" width="32%" />

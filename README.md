@@ -14,6 +14,10 @@
 Um aplicativo desktop moderno, ultraleve, totalmente portátil e de alta personalização para Windows, desenvolvido em **C# / WPF (.NET 9)**. Projetado com estética escura elegante, suporte a múltiplos docks independentes, atalhos fixados, relógio digital, lixeira integrada, efeitos dinâmicos de cursor, backups automáticos versionados com manifesto e tradução nativa para **12 idiomas**.
 
 <p align="center">
+  <img src="assets/screenshots/nocturne-dock-showcase.jpg" alt="Nocturne Dock em Ação na Área de Trabalho com Múltiplos Docks" width="85%">
+</p>
+
+<p align="center">
   <img src="assets/screenshots/settings-general.png" alt="Configurações do Nocturne Dock" width="32%" />
   <img src="assets/screenshots/settings-about.png" alt="Sobre o Nocturne Dock" width="32%" />
   <img src="assets/screenshots/dock-context-menu.png" alt="Menu do Dock" width="32%" />
