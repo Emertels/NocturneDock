@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>Nocturne Dock</Product>
+    <Company>Nocturne Dock</Company>
+    <ApplicationIcon>NocturneDock.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="README.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="README.en.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="AGENTS.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="DefaultDockSettings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="AGENTS.en.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="NocturneDock.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Changelog.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Changelog\**\*.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="DefaultDockSettings.json" LogicalName="NocturneDock.DefaultDockSettings.json" />
+  </ItemGroup>
+
+  <Target Name="RemoveEmptyCultureFoldersAfterPublish" AfterTargets="Publish">
+    <!-- The app's UI translations are embedded in its dictionaries. Keep empty
+         satellite-culture folders from older publish outputs out of portable/. -->
+    <ItemGroup>
+      <_NocturneCultureFiles Include="$(PublishDir)cs\**\*;$(PublishDir)de\**\*;$(PublishDir)es\**\*;$(PublishDir)fr\**\*;$(PublishDir)it\**\*;$(PublishDir)ja\**\*;$(PublishDir)ko\**\*;$(PublishDir)pl\**\*;$(PublishDir)pt-BR\**\*;$(PublishDir)ru\**\*;$(PublishDir)tr\**\*;$(PublishDir)zh-Hans\**\*;$(PublishDir)zh-Hant\**\*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PublishDir)cs;$(PublishDir)de;$(PublishDir)es;$(PublishDir)fr;$(PublishDir)it;$(PublishDir)ja;$(PublishDir)ko;$(PublishDir)pl;$(PublishDir)pt-BR;$(PublishDir)ru;$(PublishDir)tr;$(PublishDir)zh-Hans;$(PublishDir)zh-Hant" Condition="'@(_NocturneCultureFiles)' == ''" />
+  </Target>
+
+</Project>

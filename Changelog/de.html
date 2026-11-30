@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Änderungsprotokoll — Nocturne Dock</title>
+  <style>
+    :root { color-scheme: dark; --page:#0b1016; --panel:#111923; --edge:#253240; --text:#e7eef5; --muted:#a2b1bf; --accent:#5ba6ff; --soft:#18304b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; background:radial-gradient(ellipse at 50% -18%,#17304a 0,transparent 54%),var(--page); color:var(--text); font:15px/1.65 "Segoe UI",Arial,sans-serif; }
+    main { width:min(820px,calc(100% - 36px)); margin:48px auto; }
+    header { margin-bottom:26px; }
+    .eyebrow { margin:0 0 7px; color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(29px,5vw,42px); line-height:1.15; letter-spacing:-.035em; }
+    .intro { margin:12px 0 0; color:var(--muted); }
+    .release { position:relative; padding:25px 28px 27px; overflow:hidden; background:linear-gradient(145deg,rgba(24,36,50,.96),rgba(16,24,33,.98)); border:1px solid var(--edge); border-radius:16px; box-shadow:0 18px 48px rgba(0,0,0,.24); }
+    .release::before { position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(var(--accent),transparent 88%); content:""; }
+    .release-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; padding-bottom:17px; border-bottom:1px solid #293746; }
+    h2 { margin:0; font-size:23px; letter-spacing:-.02em; }
+    .badge { padding:3px 10px; color:#d9ebff; background:var(--soft); border:1px solid rgba(91,166,255,.28); border-radius:999px; font-size:12px; font-weight:600; }
+    ul { margin:16px 0 0; padding-left:21px; }
+    li { padding:5px 0 5px 3px; color:#d4dee8; }
+    li::marker { color:var(--accent); }
+    strong { color:#f2f7fc; font-weight:650; }
+    .back { display:inline-block; margin-top:18px; padding:8px 12px; color:#d9ebff; text-decoration:none; background:rgba(24,48,75,.75); border:1px solid rgba(91,166,255,.25); border-radius:8px; }
+    .back:hover,.back:focus-visible { outline:none; background:#203c59; border-color:rgba(91,166,255,.6); }
+    footer { margin:18px 2px 0; color:#718394; font-size:12px; }
+    @media(max-width:540px) { main { width:min(100% - 22px,820px); margin:24px auto; } .release { padding:20px 19px 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Nocturne Dock · Deutsch</p>
+      <h1>Änderungsprotokoll</h1>
+      <p class="intro">Neuigkeiten und Fehlerbehebungen für Nocturne Dock.</p>
+    </header>
+    <article class="release" aria-labelledby="version-1-0-0">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">Aktuelle Version</span></div>
+      <section data-update="2026-10-27-multi-add-precise-remove">
+      <p><time datetime="2026-10-27">2026-10-27</time></p>
+      <ul>
+        <li>Über die Schaltfläche + lassen sich jetzt mehrere Dateien oder Anwendungen auf einmal auswählen und in der Auswahlreihenfolge einfügen. Die eigene Desktop-Aktion wurde aus Element hinzufügen entfernt; Desktop-Dateien und -Ordner sind weiterhin über den Dateiauswahldialog oder per Drag-and-drop erreichbar. Wird ein Element außerhalb der sichtbaren Dock-Fläche losgelassen, wird es unabhängig von Größe und Ausrichtung direkt an der Kante entfernt.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-primary-default-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Die integrierte Voreinstellung entspricht jetzt dem zuletzt gespeicherten Hauptprofil: Symbole mit 40 px und 0 % Versatz; die übrigen aktuellen Einstellungen bleiben erhalten. Neue Docks und Originaleinstellungen wiederherstellen verwenden diese Voreinstellung mit Einstellungen-Schaltfläche, Uhr mit Sekunden und +, ohne persönliche Verknüpfungen oder Trenner. Vorhandene Docks bleiben unverändert; Duplikate übernehmen weiterhin ihr Quellprofil.</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-current-default-order-and-pickers">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Die aktuelle Voreinstellung entspricht jetzt dem zuletzt gespeicherten Hauptprofil. Neue Docks und Originaleinstellungen wiederherstellen verwenden sie ohne persönliche Verknüpfungen, Trenner, Monitor-IDs oder Bildschirmkoordinaten; vorhandene Profile und Duplikate behalten ihre Daten.</li>
+        <li>Der manuelle Backup-Export öffnet jetzt den backups-Ordner der Anwendung. Dateien, Ordner, Desktopverknüpfungen, leere Symbole und Trenner werden vor den eindeutigen Systemelementen eingefügt. Einstellungen bleibt zuerst; der Papierkorb steht vor der Uhr, die direkt vor + bleibt.</li>
+        <li>Der Tab Stil folgt jetzt auf Allgemein. Die Farbauswahl heißt Konturfarbe; die Dialoge für Schatten- und Konturfarbe haben eigene, übersetzte Titel.</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-dock-identity">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Dock-Namen folgen jetzt der Position. Wird das Haupt-Dock entfernt oder geschlossen, übernimmt ein verbleibendes Dock, auch eine Kopie, automatisch diese Rolle. Übersetzte Namen aktualisieren offene Einstellungen; die Identität bleibt in Profilen und Backups erhalten, ohne Elemente zu ändern oder Dateien umzubenennen.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-opacity-order">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>Die Deckkraftregler folgen jetzt der Reihenfolge der Optionen: Schatten, Unterstreichung, Hintergrund und Hintergrundrahmen. Der letzte Regler heißt „Deckkraft des Hintergrundrahmens der Beschriftungen“.</li></ul>
+      </section>
+      <section data-update="2026-10-25-defaults-backup">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Neue Vorgaben: 40-Pixel-Symbole, vier Beschriftungsdeckkräfte bei 50 % sowie Text, Rahmen und Schatten in der Designfarbe. Neue Docks und Zurücksetzen verwenden diese Vorgaben ohne persönliche Verknüpfungen.</li>
+        <li>Vollständige Backups mit Manifestversion 2, Hauptprofil, konsistenter Registrierung, allen Feldern sowie eingebetteten Verknüpfungen und Symbolen. Die Wiederherstellung passt Pfade an, prüft Abhängigkeiten und Hashwerte und macht fehlgeschlagene Schreibvorgänge rückgängig; ältere Formate bleiben unterstützt.</li>
+        <li>Graue Kopfzeilenbalken aus Einstellungen, Auswahl- und Bestätigungsfenstern entfernt; Titel, Schaltflächen und Ziehbereiche bleiben erhalten.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-backup-controls">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>Unter Backups ist das Zeitfeld halb so breit, abgerundet und nutzt die Designfarbe für Auswahl und Fokus. Alle vier Sicherungs- und Wiederherstellungsschaltflächen zeigen beim Darüberfahren eine durchscheinende Füllung, die dem gewählten Design folgt.</li></ul>
+      </section>
+      <section data-update="2026-10-25">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Über: Symbol-Links für GitHub, YouTube, Discord und Ko-fi in dieser Reihenfolge, mit übersetzten Hinweisen und Hervorhebung in der Designfarbe.</li>
+        <li>Freigegebene Standardwerte vom 25. Oktober: oben zentriert, 30 % Deckkraft, Leuchten + Blasenvergrößerung mit 25 %, Aura aus, Beschriftungen beim Überfahren in Yu Gothic UI Regular 12 pt mit Hintergrund. Einstellungen, + und Uhr mit Sekunden, ohne persönliche Elemente. Neue Docks nutzen diese Vorgabe; Duplikate behalten das Quellprofil.</li>
+        <li>Strg + Ziehen auf den Desktop erhält das Original und die Reihenfolge. Trennlinien leuchten unter dem Zeiger leicht auf und bleiben bei deaktivierten Animationen stehen.</li>
+        <li>Beschriftungen folgen Versatz und Ausgleich sofort. Hintergrund und Umrandung sind unabhängig; Effekte aktualisieren bestehende Beschriftungen ohne Neuaufbau der Elemente.</li>
+        <li>README und AGENTS-Anweisungen auf brasilianischem Portugiesisch und Englisch. Änderungsprotokolle in allen 12 Sprachen aktualisiert. Sicherungen umfassen das gesamte Einstellungsmodell, Elementfelder, Verknüpfungen und eigene Symbole.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-caption-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Beim Themenwechsel werden geöffnete feste und temporäre Beschriftungsfenster jetzt direkt umgefärbt, ohne Schließen oder Flackern.</li>
+        <li>Die separate Deckkraft des Beschriftungshintergrunds reicht von 0 bis 100 %, wird sofort angewendet und in Backups gespeichert. Ältere Backups erhalten 59 %. Der neue Standard nutzt Arial Regular mit etwa 10,02 pt und deaktiviertem Hintergrund.</li>
+        <li>Bestätigungsdialoge sind kompakter und abgerundet, lassen sich am Kopfbereich verschieben und haben in allen Designs eine durchscheinend rote X-Schaltfläche.</li>
+      </ul>
+      </section>
+      <p><time datetime="2026-10-24">2026-10-24</time></p>
+      <ul>
+        <li>Sechs Hover-Effekte: keiner, flache und blasenförmige Vergrößerung, Leuchten allein und mit beiden Vergrößerungen. Stabile Ruhedeckkraft verhindert gemeinsames Pulsieren; die Aura bleibt unabhängig.</li>
+        <li>Neue Standardwerte: Versatz 0 %, flache Vergrößerung, Einstellungen, + und Uhr mit Sekunden, ohne persönliche Verknüpfungen oder Trennlinien. Sicherungen enthalten vollständige Einstellungen, Startmodi und eigene Symbolbilder; die Wiederherstellung schützt geladene Profile.</li>
+        <li>Kompakte Symboleigenschaften mit dunkler Windows-Symbolauswahl, einem Klick auf die Vorschau, Dateiablage und Zurück-Pfeil. Startmodi Normal, Minimiert und Maximiert bleiben erhalten.</li>
+        <li>Alle Docks schließen ist auch in Symbolmenüs duplizierter Docks verfügbar. Übersetzungen für alle 12 Sprachen geprüft, einschließlich Symbolauswahl und Sicherungsdialogen.</li>
+        <li>Ctrl + Ziehen zum Erstellen einer Desktopverknüpfung zeigt kleine Quadrate in der Designfarbe. Entfernen behält den Raucheffekt; deaktivierte Animationen schalten beide Effekte aus.</li>
+
+        <li><strong>Position:</strong> Verschiebe das Dock mit Strg + Umschalt und docke es an einem Bildschirmrand an. Position, Ausrichtung und Abstand werden in den Einstellungen aktualisiert.</li>
+        <li><strong>Automatisches Ausblenden:</strong> Funktioniert nur, wenn das Dock an einem der vier Bildschirmränder liegt. Frei positioniert bleibt es sichtbar.</li>
+        <li><strong>Taskleiste:</strong> Das Dock beachtet den nutzbaren Bildschirmbereich und stellt seine Ebene nach dem Hover wieder her.</li>
+        <li><strong>Symbole:</strong> Flüssigeres Ändern der Größe mit Strg + Mausrad; die Symbolgröße wird auch live in den Einstellungen aktualisiert.</li>
+        <li><strong>Beschriftungen:</strong> QuickInfos umbrechen den Text an Wortgrenzen, passen sich der Symbolgröße an und erscheinen nach außen.</li>
+        <li><strong>Andockvorschau:</strong> Folgt dem Zielrand, verwendet die richtige Ausrichtung und entspricht der Dockgröße.</li>
+        <li><strong>Ziehen:</strong> Bessere Reaktion der Symbole und Bereinigung von Vorschau und Fokus nach dem Verschieben.</li>
+        <li><strong>Uhr und Einstellungen:</strong> Beim Entfernen der Uhr wird die Option unter Allgemein aktualisiert; die X-Schaltfläche beachtet das gewählte Verhalten.</li>
+        <li><strong>Start und Standardwerte:</strong> Erkennt beim ersten Start die Windows-Sprache und stellt das freigegebene Standardprofil wieder her.</li>
+        <li><strong>Hilfsdateien:</strong> Ungenutzte Verknüpfungskopien werden entfernt; leere Sprachordner bleiben in der portablen Version nicht erhalten.</li>
+        <li><strong>Symboleigenschaften:</strong> Ein übersichtliches Fenster zeigt eine Vorschau und erlaubt das Ändern von Name, Ziel und Startordner.</li>
+              <li>Neue Sicherungen enthalten ein Hash-Manifest. Profile und Symbole werden vor der Wiederherstellung geprüft; bei einem Fehler werden die Änderungen zurückgesetzt. Ältere Sicherungen bleiben kompatibel, und beim Wiederherstellen eines zusätzlichen Docks bleiben die übrigen Einträge erhalten.</li>
+      </ul>
+    </article>
+    <a class="back" href="Changelog.html">‹ Andere Sprache wählen</a>
+    <footer>Nocturne Dock · Windows</footer>
+  </main>
+</body>
+</html>
+

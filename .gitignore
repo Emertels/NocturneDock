@@ -1,0 +1,12 @@
+# Build and local user data
+/bin/
+/obj/
+/.vs/
+/.idea/
+/portable/
+/work/
+
+# Local IDE state
+*.user
+*.suo
+*.pending.exe

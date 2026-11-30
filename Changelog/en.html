@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Change history — Nocturne Dock</title>
+  <style>
+    :root { color-scheme: dark; --page:#0b1016; --panel:#111923; --edge:#253240; --text:#e7eef5; --muted:#a2b1bf; --accent:#5ba6ff; --soft:#18304b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; background:radial-gradient(ellipse at 50% -18%,#17304a 0,transparent 54%),var(--page); color:var(--text); font:15px/1.65 "Segoe UI",Arial,sans-serif; }
+    main { width:min(820px,calc(100% - 36px)); margin:48px auto; }
+    header { margin-bottom:26px; }
+    .eyebrow { margin:0 0 7px; color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(29px,5vw,42px); line-height:1.15; letter-spacing:-.035em; }
+    .intro { margin:12px 0 0; color:var(--muted); }
+    .release { position:relative; padding:25px 28px 27px; overflow:hidden; background:linear-gradient(145deg,rgba(24,36,50,.96),rgba(16,24,33,.98)); border:1px solid var(--edge); border-radius:16px; box-shadow:0 18px 48px rgba(0,0,0,.24); }
+    .release::before { position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(var(--accent),transparent 88%); content:""; }
+    .release-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; padding-bottom:17px; border-bottom:1px solid #293746; }
+    h2 { margin:0; font-size:23px; letter-spacing:-.02em; }
+    .badge { padding:3px 10px; color:#d9ebff; background:var(--soft); border:1px solid rgba(91,166,255,.28); border-radius:999px; font-size:12px; font-weight:600; }
+    ul { margin:16px 0 0; padding-left:21px; }
+    li { padding:5px 0 5px 3px; color:#d4dee8; }
+    li::marker { color:var(--accent); }
+    strong { color:#f2f7fc; font-weight:650; }
+    .back { display:inline-block; margin-top:18px; padding:8px 12px; color:#d9ebff; text-decoration:none; background:rgba(24,48,75,.75); border:1px solid rgba(91,166,255,.25); border-radius:8px; }
+    .back:hover,.back:focus-visible { outline:none; background:#203c59; border-color:rgba(91,166,255,.6); }
+    footer { margin:18px 2px 0; color:#718394; font-size:12px; }
+    @media(max-width:540px) { main { width:min(100% - 22px,820px); margin:24px auto; } .release { padding:20px 19px 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Nocturne Dock · English</p>
+      <h1>Change history</h1>
+      <p class="intro">Latest updates and fixes for Nocturne Dock.</p>
+    </header>
+    <article class="release" aria-labelledby="version-1-0-0">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">Current version</span></div>
+      <section data-update="2026-10-27-multi-add-precise-remove">
+      <p><time datetime="2026-10-27">2026-10-27</time></p>
+      <ul>
+        <li>The + button now lets you select multiple files or applications at once and inserts them in selection order. The dedicated Desktop action was removed from Add item; desktop files and folders remain available through the picker or drag-and-drop. Releasing a dragged item outside the visible Dock surface now removes it at the surface edge for every size and orientation.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-primary-default-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>The built-in default now matches the latest saved primary dock: 40 px icons and 0% offset, with the other current settings retained. New docks and Restore original settings use this preset, including the Settings button, clock with seconds, and +, without personal shortcuts or separators. Existing docks are unchanged; duplicates still copy their source.</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-current-default-order-and-pickers">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>The current default preset now matches the latest saved primary dock. New docks and Restore original settings use it without copying personal shortcuts, separators, monitor IDs, or screen coordinates; existing profiles and dock duplication keep their data.</li>
+        <li>Manual backup export now opens in the application's backups folder. New files, folders, desktop shortcuts, blank icons, and separators are inserted before the unique system items. Settings stays first; Recycle Bin precedes the clock, and the clock stays immediately before +.</li>
+        <li>The Style tab now follows General. Caption color controls use the name Outline color, and the shadow and outline color pickers have distinct, translated window titles.</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-dock-identity">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Dock names now follow their position. When the main dock is removed or exited, a remaining dock, including a copy, takes over automatically. Localized names update open settings; identity is preserved in profiles and backups without changing items or renaming files.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-opacity-order">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>Caption opacity controls now match the option order: shadow, underline, background, and background outline. The last control is now labeled “Label background outline opacity”.</li></ul>
+      </section>
+      <section data-update="2026-10-25-defaults-backup">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Updated defaults: 40 px icons, all four caption opacities at 50%, and theme-colored text, outline, and shadow. New docks and reset use approved settings without personal shortcuts.</li>
+        <li>Complete backups use manifest version 2 with the main profile, consistent registry, all profile and entry fields, embedded shortcuts and icons. Restoration relocates paths, checks dependencies and hashes, and rolls back failed writes; older formats remain supported.</li>
+        <li>Removed gray header bands from settings, pickers, and confirmations while retaining titles, buttons, and drag areas.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-backup-controls">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>In Backups, the time field is half as wide, rounded, and uses theme-colored selection and focus. All four backup and restore buttons now show a translucent hover fill that updates with the selected theme.</li></ul>
+      </section>
+      <section data-update="2026-10-25">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>About: icon links for GitHub, YouTube, Discord, and Ko-fi, in that order, with translated tooltips and theme-colored hover highlights.</li>
+        <li>Approved October 25 defaults: centered top dock, 30% opacity, glow + bubble magnification at 25%, aura off, hover labels in Yu Gothic UI Regular 12 pt with background. Settings, +, and clock with seconds; no personal items. New docks use this preset; duplicates preserve their source profile.</li>
+        <li>Ctrl + drag to the desktop preserves the original and item order. Separators show a faint highlight under the pointer and remain still with animations disabled.</li>
+        <li>Captions follow position offset and compensation live. Background and outline are independent; effects update existing captions without rebuilding dock items.</li>
+        <li>README and AGENTS instructions available in Brazilian Portuguese and English. Changelogs updated in all 12 languages. Backups cover the full settings model, entry fields, shortcuts, and custom icons.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-caption-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Changing themes now recolors open fixed and hover caption windows in place, without closing them or flashing.</li>
+        <li>A separate 0–100% caption-background opacity control updates live, remains independent of the fill checkbox, and is included in backups. Older backups default it to 59%. Current defaults use Arial Regular at about 10.02 pt with caption fill off.</li>
+        <li>Confirmation dialogs are more compact, rounded, draggable from the header, and use a translucent red close button across all themes.</li>
+      </ul>
+      </section>
+      <p><time datetime="2026-10-24">2026-10-24</time></p>
+      <ul>
+        <li>Six hover modes: none, flat and bubble magnification, glow alone and glow with either magnification. Stable resting opacity prevents collective pulsing; aura remains independent.</li>
+        <li>New defaults: 0% offset, flat magnification, Settings, + and clock with seconds; no personal shortcuts or separators. Backups include full preferences, execution modes and custom icon images; restoration protects recovered profiles.</li>
+        <li>Compact icon properties with a dark Windows icon picker, single-click selection, file drops and a back arrow. Normal, minimized and maximized launch modes are preserved.</li>
+        <li>Exit all Docks is available in icon menus, including duplicated Docks. Translation coverage was checked for all 12 languages, including icon-picker labels and backup dialogs.</li>
+        <li>Creating a desktop shortcut with Ctrl + drag now displays small squares in the theme color. Removal keeps its smoke effect; disabling animations disables both effects.</li>
+
+        <li><strong>Positioning:</strong> Move the Dock with Ctrl + Shift and snap it to any screen edge. Position, alignment and spacing update in Settings.</li>
+        <li><strong>Auto-hide:</strong> Works only while the Dock is attached to one of the four screen edges. In a free position, it stays visible.</li>
+        <li><strong>Taskbar:</strong> The Dock respects the usable screen area and restores its layer after hover.</li>
+        <li><strong>Icons:</strong> Smoother resizing with Ctrl + mouse wheel; icon size also updates live in Settings.</li>
+        <li><strong>Labels:</strong> Hover labels wrap by word, follow the icon size and appear on the outer side of the Dock.</li>
+        <li><strong>Snap preview:</strong> Follows the target edge, uses the correct horizontal or vertical orientation and matches the Dock size.</li>
+        <li><strong>Dragging:</strong> Improved icon response and cleanup of preview and focus states after moving items.</li>
+        <li><strong>Clock and Settings:</strong> Removing the clock updates its General setting; the X button follows the selected close behavior.</li>
+        <li><strong>Startup and defaults:</strong> Detects the Windows language on first launch and restores the approved default profile.</li>
+        <li><strong>Support files:</strong> Unused shortcut copies are cleaned up; empty language folders are no longer kept in the portable build.</li>
+        <li><strong>Icon properties:</strong> A focused window lets you edit the name, destination and Start in folder while previewing the icon.</li>
+              <li>New backups include a hash manifest; profiles and icons are validated before restore, and changes are rolled back if applying them fails. Older backups remain compatible, and restoring a secondary Dock preserves the other registrations.</li>
+      </ul>
+    </article>
+    <a class="back" href="Changelog.html">‹ Choose another language</a>
+    <footer>Nocturne Dock · Windows</footer>
+  </main>
+</body>
+</html>
+

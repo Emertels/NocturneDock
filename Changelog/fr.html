@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Historique des modifications — Nocturne Dock</title>
+  <style>
+    :root { color-scheme: dark; --page:#0b1016; --panel:#111923; --edge:#253240; --text:#e7eef5; --muted:#a2b1bf; --accent:#5ba6ff; --soft:#18304b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; background:radial-gradient(ellipse at 50% -18%,#17304a 0,transparent 54%),var(--page); color:var(--text); font:15px/1.65 "Segoe UI",Arial,sans-serif; }
+    main { width:min(820px,calc(100% - 36px)); margin:48px auto; }
+    header { margin-bottom:26px; }
+    .eyebrow { margin:0 0 7px; color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(29px,5vw,42px); line-height:1.15; letter-spacing:-.035em; }
+    .intro { margin:12px 0 0; color:var(--muted); }
+    .release { position:relative; padding:25px 28px 27px; overflow:hidden; background:linear-gradient(145deg,rgba(24,36,50,.96),rgba(16,24,33,.98)); border:1px solid var(--edge); border-radius:16px; box-shadow:0 18px 48px rgba(0,0,0,.24); }
+    .release::before { position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(var(--accent),transparent 88%); content:""; }
+    .release-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; padding-bottom:17px; border-bottom:1px solid #293746; }
+    h2 { margin:0; font-size:23px; letter-spacing:-.02em; }
+    .badge { padding:3px 10px; color:#d9ebff; background:var(--soft); border:1px solid rgba(91,166,255,.28); border-radius:999px; font-size:12px; font-weight:600; }
+    ul { margin:16px 0 0; padding-left:21px; }
+    li { padding:5px 0 5px 3px; color:#d4dee8; }
+    li::marker { color:var(--accent); }
+    strong { color:#f2f7fc; font-weight:650; }
+    .back { display:inline-block; margin-top:18px; padding:8px 12px; color:#d9ebff; text-decoration:none; background:rgba(24,48,75,.75); border:1px solid rgba(91,166,255,.25); border-radius:8px; }
+    .back:hover,.back:focus-visible { outline:none; background:#203c59; border-color:rgba(91,166,255,.6); }
+    footer { margin:18px 2px 0; color:#718394; font-size:12px; }
+    @media(max-width:540px) { main { width:min(100% - 22px,820px); margin:24px auto; } .release { padding:20px 19px 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Nocturne Dock · Français</p>
+      <h1>Historique des modifications</h1>
+      <p class="intro">Nouveautés et corrections de Nocturne Dock.</p>
+    </header>
+    <article class="release" aria-labelledby="version-1-0-0">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">Version actuelle</span></div>
+      <section data-update="2026-10-27-multi-add-precise-remove">
+      <p><time datetime="2026-10-27">2026-10-27</time></p>
+      <ul>
+        <li>Le bouton + permet désormais de sélectionner plusieurs fichiers ou applications à la fois et les insère dans l’ordre de sélection. L’action dédiée Bureau a été retirée de Ajouter un élément ; les fichiers et dossiers du bureau restent accessibles dans le sélecteur ou par glisser-déposer. Relâcher un élément en dehors de la surface visible du Dock le supprime dès qu’il en sort, quelle que soit sa taille ou son orientation.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-primary-default-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Le préréglage intégré correspond désormais au dernier profil principal enregistré : icônes de 40 px et décalage de 0 %, avec les autres réglages actuels conservés. Les nouveaux docks et Restaurer les paramètres d’origine utilisent ce profil, avec le bouton Paramètres, l’horloge avec secondes et +, sans raccourcis personnels ni séparateurs. Les docks existants ne changent pas ; les duplications conservent le profil source.</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-current-default-order-and-pickers">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Le préréglage actuel correspond désormais au dernier profil principal enregistré. Les nouveaux docks et Restaurer les paramètres d’origine l’utilisent sans copier les raccourcis personnels, séparateurs, identifiants d’écran ni coordonnées; les profils existants et les duplications conservent leurs données.</li>
+        <li>L’export manuel des sauvegardes s’ouvre maintenant dans le dossier backups de l’application. Fichiers, dossiers, raccourcis du bureau, icônes vierges et séparateurs sont insérés avant les éléments système uniques. Paramètres reste en premier; la corbeille précède l’horloge, placée juste avant +.</li>
+        <li>L’onglet Style suit désormais Général. Le contrôle s’appelle Couleur du contour et les sélecteurs de l’ombre et du contour ont des titres distincts et traduits.</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-dock-identity">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Les noms des docks suivent leur position. Si le dock principal est supprimé ou fermé, un autre dock, même une copie, prend automatiquement le relais. Les noms traduits actualisent les paramètres ouverts ; l’identité est conservée dans les profils et les sauvegardes sans modifier les éléments ni renommer les fichiers.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-opacity-order">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>Les réglages d’opacité suivent l’ordre des options : ombre, soulignement, fond et contour du fond. Le dernier s’appelle désormais « Opacité du contour du fond des libellés ».</li></ul>
+      </section>
+      <section data-update="2026-10-25-defaults-backup">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Nouvelles valeurs par défaut : icônes de 40 px, quatre opacités des étiquettes à 50 %, texte, contour et ombre dans la couleur du thème. Les nouveaux docks et la réinitialisation utilisent ces réglages sans raccourcis personnels.</li>
+        <li>Sauvegardes complètes avec manifeste version 2, profil principal, registre cohérent, tous les champs, raccourcis et icônes inclus. La restauration adapte les chemins, vérifie les dépendances et empreintes et annule les écritures en cas d’échec ; les anciens formats restent acceptés.</li>
+        <li>Suppression des bandes grises dans les en-têtes des paramètres, sélecteurs et confirmations, en conservant titres, boutons et zones de déplacement.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-backup-controls">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>Dans Sauvegardes, le champ horaire est deux fois moins large, arrondi, et utilise la couleur du thème pour la sélection et le focus. Les quatre boutons de sauvegarde et restauration affichent un fond translucide au survol, actualisé avec le thème.</li></ul>
+      </section>
+      <section data-update="2026-10-25">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>À propos : liens avec icônes vers GitHub, YouTube, Discord et Ko-fi, dans cet ordre, avec infobulles traduites et surbrillance aux couleurs du thème.</li>
+        <li>Réglages approuvés le 25 octobre : dock centré en haut, opacité 30 %, lueur + agrandissement bulle à 25 %, aura désactivée, libellés au survol en Yu Gothic UI Regular 12 pt avec fond. Paramètres, + et horloge avec secondes, sans éléments personnels. Les nouveaux docks utilisent ce modèle ; les copies conservent le profil source.</li>
+        <li>Ctrl + glisser vers le bureau conserve l’original et l’ordre des éléments. Les séparateurs brillent légèrement sous le pointeur et restent immobiles lorsque les animations sont désactivées.</li>
+        <li>Les libellés suivent le décalage et la compensation en temps réel. Fond et contour sont indépendants ; les effets modifient les libellés existants sans recréer les éléments.</li>
+        <li>README et consignes AGENTS en portugais du Brésil et en anglais. Historiques mis à jour dans les 12 langues. Les sauvegardes couvrent tous les réglages, champs des éléments, raccourcis et icônes personnalisées.</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-caption-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Le changement de thème recolore désormais les fenêtres d’étiquettes fixes et temporaires ouvertes sans les fermer ni les faire clignoter.</li>
+        <li>Le réglage indépendant de l’opacité du fond des étiquettes va de 0 à 100 %, s’applique en temps réel et est inclus dans les sauvegardes. Les anciennes sauvegardes utilisent 59 %. La nouvelle valeur par défaut utilise Arial Regular à environ 10,02 pt, avec le fond désactivé.</li>
+        <li>Les boîtes de confirmation sont plus compactes et arrondies, peuvent être déplacées par leur en-tête et utilisent un bouton X rouge translucide pour tous les thèmes.</li>
+      </ul>
+      </section>
+      <p><time datetime="2026-10-24">2026-10-24</time></p>
+      <ul>
+        <li>Six effets au survol : aucun, agrandissement plat, bulle, lueur seule et lueur avec chaque agrandissement. L’opacité au repos reste stable ; l’aura reste indépendante.</li>
+        <li>Nouveaux paramètres par défaut : décalage 0 %, agrandissement plat, paramètres, + et horloge avec secondes, sans raccourcis personnels ni séparateurs. Les sauvegardes incluent préférences complètes, modes de lancement et images d’icônes personnalisées ; la restauration protège les profils récupérés.</li>
+        <li>Propriétés compactes avec sélecteur sombre d’icônes Windows, un clic sur l’aperçu, dépôt de fichiers et flèche de retour. Modes Normal, Réduit et Agrandi conservés.</li>
+        <li>Quitter tous les Docks est aussi disponible dans les menus des icônes des Docks dupliqués. Traductions vérifiées dans les 12 langues, y compris le sélecteur et les dialogues de sauvegarde.</li>
+        <li>Créer un raccourci sur le bureau avec Ctrl + glisser affiche de petits carrés dans la couleur du thème. La suppression conserve la fumée ; désactiver les animations désactive les deux effets.</li>
+
+        <li><strong>Position:</strong> Déplacez le Dock avec Ctrl + Maj et ancrez-le à un bord de l’écran. La position, l’alignement et l’espacement se mettent à jour dans les paramètres.</li>
+        <li><strong>Masquage automatique:</strong> Fonctionne uniquement lorsque le Dock touche l’un des quatre bords de l’écran. En position libre, il reste visible.</li>
+        <li><strong>Barre des tâches:</strong> Le Dock respecte la zone utile de l’écran et rétablit son niveau après le survol.</li>
+        <li><strong>Icônes:</strong> Redimensionnement plus fluide avec Ctrl + molette; la taille se met aussi à jour en temps réel dans les paramètres.</li>
+        <li><strong>Légendes:</strong> Les infobulles coupent le texte entre les mots, suivent la taille de l’icône et apparaissent vers l’extérieur.</li>
+        <li><strong>Aperçu d’ancrage:</strong> Suit le bord choisi, adopte la bonne orientation et correspond à la taille du Dock.</li>
+        <li><strong>Déplacement:</strong> Meilleure réactivité des icônes et nettoyage de l’aperçu et du focus après le déplacement.</li>
+        <li><strong>Horloge et paramètres:</strong> La suppression de l’horloge met à jour l’option Général; le bouton X respecte le comportement choisi.</li>
+        <li><strong>Démarrage et valeurs par défaut:</strong> Détecte la langue de Windows au premier lancement et restaure le profil par défaut approuvé.</li>
+        <li><strong>Fichiers auxiliaires:</strong> Supprime les copies de raccourcis inutilisées et ne conserve plus les dossiers de langue vides dans la version portable.</li>
+        <li><strong>Propriétés de l’icône:</strong> Une fenêtre épurée permet de modifier le nom, la cible et le dossier de démarrage avec aperçu de l’icône.</li>
+              <li>Les nouvelles sauvegardes incluent un manifeste avec des empreintes; les profils et les icônes sont vérifiés avant la restauration, et les changements sont annulés en cas d’échec. Les anciennes sauvegardes restent compatibles et la restauration d’un Dock secondaire préserve les autres profils enregistrés.</li>
+      </ul>
+    </article>
+    <a class="back" href="Changelog.html">‹ Choisir une autre langue</a>
+    <footer>Nocturne Dock · Windows</footer>
+  </main>
+</body>
+</html>
+

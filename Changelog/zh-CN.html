@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>更新日志 — Nocturne Dock</title>
+  <style>
+    :root { color-scheme: dark; --page:#0b1016; --panel:#111923; --edge:#253240; --text:#e7eef5; --muted:#a2b1bf; --accent:#5ba6ff; --soft:#18304b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; background:radial-gradient(ellipse at 50% -18%,#17304a 0,transparent 54%),var(--page); color:var(--text); font:15px/1.65 "Segoe UI",Arial,sans-serif; }
+    main { width:min(820px,calc(100% - 36px)); margin:48px auto; }
+    header { margin-bottom:26px; }
+    .eyebrow { margin:0 0 7px; color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(29px,5vw,42px); line-height:1.15; letter-spacing:-.035em; }
+    .intro { margin:12px 0 0; color:var(--muted); }
+    .release { position:relative; padding:25px 28px 27px; overflow:hidden; background:linear-gradient(145deg,rgba(24,36,50,.96),rgba(16,24,33,.98)); border:1px solid var(--edge); border-radius:16px; box-shadow:0 18px 48px rgba(0,0,0,.24); }
+    .release::before { position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(var(--accent),transparent 88%); content:""; }
+    .release-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; padding-bottom:17px; border-bottom:1px solid #293746; }
+    h2 { margin:0; font-size:23px; letter-spacing:-.02em; }
+    .badge { padding:3px 10px; color:#d9ebff; background:var(--soft); border:1px solid rgba(91,166,255,.28); border-radius:999px; font-size:12px; font-weight:600; }
+    ul { margin:16px 0 0; padding-left:21px; }
+    li { padding:5px 0 5px 3px; color:#d4dee8; }
+    li::marker { color:var(--accent); }
+    strong { color:#f2f7fc; font-weight:650; }
+    .back { display:inline-block; margin-top:18px; padding:8px 12px; color:#d9ebff; text-decoration:none; background:rgba(24,48,75,.75); border:1px solid rgba(91,166,255,.25); border-radius:8px; }
+    .back:hover,.back:focus-visible { outline:none; background:#203c59; border-color:rgba(91,166,255,.6); }
+    footer { margin:18px 2px 0; color:#718394; font-size:12px; }
+    @media(max-width:540px) { main { width:min(100% - 22px,820px); margin:24px auto; } .release { padding:20px 19px 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Nocturne Dock · 简体中文</p>
+      <h1>更新日志</h1>
+      <p class="intro">Nocturne Dock 的更新与修复。</p>
+    </header>
+    <article class="release" aria-labelledby="version-1-0-0">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">1.0.0</span></div>
+      <section data-update="2026-10-27-multi-add-precise-remove">
+      <p><time datetime="2026-10-27">2026-10-27</time></p>
+      <ul>
+        <li>+ 按钮现在支持一次选择多个文件或应用，并按选择顺序添加。已从“添加项目”中移除单独的“桌面”操作；桌面上的文件和文件夹仍可通过选择窗口或拖放添加。在 Dock 可见表面之外松开项目时，会在边缘立即移除，不受 Dock 尺寸和方向影响。</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-primary-default-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>内置默认配置现已与最近保存的主 Dock 配置一致：图标为 40 px、偏移为 0%，并保留其他当前设置。新建 Dock 和“恢复原始设置”会使用此配置，包含设置按钮、带秒时钟和 +，不包含个人快捷方式或分隔符。现有 Dock 不变；复制仍沿用源 Dock 的配置。</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-current-default-order-and-pickers">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>当前默认配置现已与最近保存的主 Dock 配置一致。新建 Dock 和“恢复原始设置”会使用该配置，但不会复制个人快捷方式、分隔符、显示器 ID 或屏幕坐标；现有配置和复制的 Dock 保持原样。</li>
+        <li>手动导出备份现在默认打开应用的 backups 文件夹。文件、文件夹、桌面快捷方式、空白图标和分隔符会添加在唯一系统项目之前。设置按钮位于最前；回收站在时钟之前，时钟紧挨 + 之前。</li>
+        <li>“样式”选项卡现在紧跟在“常规”之后。颜色选项改名为“轮廓颜色”，阴影和轮廓颜色选择器使用不同且已翻译的窗口标题。</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-dock-identity">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Dock名称现在随位置更新。移除或退出主Dock后，剩余的Dock（包括副本）会自动接任。名称已本地化并实时更新已打开的设置窗口；身份信息保存在配置和备份中，不改变项目或重命名文件。</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-opacity-order">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>标签不透明度控件现按选项顺序排列：阴影、下划线、背景、背景轮廓。最后一项更名为“标签背景轮廓不透明度”。</li></ul>
+      </section>
+      <section data-update="2026-10-25-defaults-backup">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>更新默认设置：图标40 px，四项标签不透明度均为50%，文字、轮廓和阴影使用主题色。新建Dock和恢复默认值使用这些设置，不包含个人快捷方式。</li>
+        <li>完整备份使用第2版清单，保存主配置、注册信息、所有字段以及嵌入的快捷方式和图标。恢复时适配路径、检查依赖和哈希，写入失败则回滚；仍支持旧格式。</li>
+        <li>移除设置、选择器和确认窗口标题区域的灰色背景条，保留标题、按钮和拖动区域。</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-backup-controls">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>备份页的时间输入框宽度减半，使用圆角及主题色的选区和焦点效果。四个备份和恢复按钮现在悬停时显示半透明背景，并随所选主题更新。</li></ul>
+      </section>
+      <section data-update="2026-10-25">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>关于页面按 GitHub、YouTube、Discord、Ko-fi 的顺序添加带图标的链接，并提供翻译提示和主题色悬停高亮。</li>
+        <li>10月25日确认的默认值：顶部居中、不透明度30%、辉光＋气泡放大25%、关闭光环。悬停标签使用 Yu Gothic UI 常规12磅并带背景。显示设置、＋和带秒时钟，不包含个人项目。新建 Dock 使用此配置；复制 Dock 保留源配置。</li>
+        <li>按住 Ctrl 拖到桌面时保留原项目和顺序。分隔符在指针下轻微发光，禁用动画时保持静止。</li>
+        <li>标签实时跟随位置偏移和补偿。背景与轮廓独立，效果直接更新现有标签，无需重建项目。</li>
+        <li>提供巴西葡萄牙语和英语 README 与 AGENTS 文档，并更新全部12种语言的更新日志。备份涵盖完整设置、所有项目字段、快捷方式和自定义图标。</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-caption-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>切换主题时，已打开的固定和悬停标签窗口会直接更新颜色，不再关闭或闪烁。</li>
+        <li>新增独立的标签背景不透明度控制，范围为0–100%，实时生效并包含在备份中。旧备份缺少此字段时使用59%。新默认值为Arial Regular约10.02 pt，标签背景关闭。</li>
+        <li>确认窗口更加紧凑、圆角，并可拖动标题栏；所有主题下的关闭X按钮均为半透明红色。</li>
+      </ul>
+      </section>
+      <p><time datetime="2026-10-24">2026-10-24</time></p>
+      <ul>
+        <li>六种悬停模式：无、平面放大、气泡放大、发光以及发光配合两种放大。静止时的不透明度保持稳定，避免所有图标一起闪烁；光环仍为独立设置。</li>
+        <li>新默认设置：偏移0%、平面放大、设置、＋和带秒数的时钟，不含个人快捷方式或分隔符。备份包含完整偏好、启动模式和自定义图标图片；恢复时保护已恢复的配置。</li>
+        <li>紧凑的图标属性窗口提供深色Windows图标选择器、单击预览、拖入文件和返回箭头。保存正常、最小化和最大化启动模式。</li>
+        <li>复制的Dock也可在图标菜单中退出所有Dock。已检查全部12种语言的翻译，包括图标选择和备份对话框。</li>
+        <li>使用Ctrl＋拖动在桌面创建快捷方式时，会显示主题色的小方块并逐渐消失。删除仍使用烟雾效果；禁用动画时，两种效果均禁用。</li>
+
+        <li><strong></strong>位置：按住 Ctrl + Shift 拖动 Dock，可吸附到屏幕边缘。位置、对齐和间距会同步到设置中。</li>
+        <li><strong></strong>自动隐藏：仅当 Dock 贴靠屏幕四边之一时生效。自由摆放时 Dock 会保持显示。</li>
+        <li><strong></strong>任务栏：Dock 遵循屏幕可用区域，并在鼠标悬停结束后恢复窗口层级。</li>
+        <li><strong></strong>图标：使用 Ctrl + 鼠标滚轮可更平滑地调整大小，设置中的图标尺寸也会实时更新。</li>
+        <li><strong></strong>标签：提示文字按单词换行，跟随图标大小并显示在 Dock 外侧。</li>
+        <li><strong></strong>吸附预览：跟随目标边缘，自动采用正确方向，并与 Dock 尺寸一致。</li>
+        <li><strong></strong>拖动：提升图标响应，并在移动后清理预览和焦点状态。</li>
+        <li><strong></strong>时钟与设置：手动移除时钟会同步更新“常规”选项；X 按钮遵循所选关闭行为。</li>
+        <li><strong></strong>启动与默认值：首次启动时检测 Windows 语言，并恢复已确认的默认配置。</li>
+        <li><strong></strong>辅助文件：清理未使用的快捷方式副本，便携版不再保留空语言文件夹。</li>
+        <li><strong></strong>图标属性：在简洁窗口中预览图标，并编辑名称、目标和起始文件夹。</li>
+              <li>新版备份包含带哈希值的清单；恢复前会验证配置和图标，应用失败时会回滚更改。旧版备份仍可使用，恢复辅助 Dock 时会保留其他已注册的 Dock。</li>
+      </ul>
+    </article>
+    <a class="back" href="Changelog.html">‹ 返回语言选择</a>
+    <footer>Nocturne Dock · Windows</footer>
+  </main>
+</body>
+</html>
+

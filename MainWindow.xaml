@@ -1,0 +1,28 @@
+<Window x:Class="NocturneDock.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Nocturne Dock" Width="720" Height="112" WindowStyle="None" AllowsTransparency="True" Background="Transparent" Topmost="True" ResizeMode="NoResize" ShowInTaskbar="False" AllowDrop="True" DragEnter="Dock_DragEnter" DragOver="Dock_DragOver" DragLeave="Dock_DragLeave" Drop="Dock_Drop" PreviewMouseRightButtonUp="DockRightClickPreview" Loaded="Window_Loaded" Closing="Window_Closing">
+ <Window.Resources>
+  <SolidColorBrush x:Key="DockBlue" Color="#FF5BA6FF"/>
+  <SolidColorBrush x:Key="DockAccentHover" Color="#255BA6FF"/>
+  <SolidColorBrush x:Key="DockAccentPressed" Color="#455BA6FF"/>
+  <SolidColorBrush x:Key="DockAccentHoverBorder" Color="#505BA6FF"/>
+  <SolidColorBrush x:Key="DockAccentPressedBorder" Color="#805BA6FF"/>
+  <Style x:Key="DockActionButton" TargetType="Button"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="0"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="ActionSurface" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ActionSurface" Property="Background" Value="{DynamicResource DockAccentHover}"/><Setter TargetName="ActionSurface" Property="BorderBrush" Value="{DynamicResource DockAccentHoverBorder}"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="ActionSurface" Property="Background" Value="{DynamicResource DockAccentPressed}"/><Setter TargetName="ActionSurface" Property="BorderBrush" Value="{DynamicResource DockAccentPressedBorder}"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="ActionSurface" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="DockButton" TargetType="Button"><Setter Property="Width" Value="50"/><Setter Property="Height" Value="60"/><Setter Property="Margin" Value="1,0"/><Setter Property="Padding" Value="2"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="#FF9CCBFF"/><Setter Property="Cursor" Value="Hand"/><Setter Property="RenderTransformOrigin" Value="0.5,0.75"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="Bd" CornerRadius="13" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter></Style>
+ </Window.Resources>
+ <Grid x:Name="DockRoot" ClipToBounds="False">
+  <Border x:Name="DockSurface" IsHitTestVisible="False" ClipToBounds="False"/>
+  <Border x:Name="Shell" CornerRadius="28" Background="Transparent" BorderBrush="Transparent" BorderThickness="0" Padding="6,4" ClipToBounds="False" MouseRightButtonUp="DockMenu" MouseEnter="DockMouseEnter" MouseLeave="DockMouseLeave">
+   <DockPanel x:Name="DockLayout" LastChildFill="False" ClipToBounds="False">
+    <Button x:Name="SettingsButton" Style="{StaticResource DockActionButton}" DockPanel.Dock="Left" Content="⚙" Width="28" Height="28" Margin="1,0" FontSize="15" Foreground="{StaticResource DockBlue}" ToolTip="Configurações" Click="SettingsButton_Click"/>
+    <Button x:Name="AddButton" Style="{StaticResource DockActionButton}" DockPanel.Dock="Right" Content="＋" Width="28" Height="28" Margin="1,0" FontSize="17" Foreground="{StaticResource DockBlue}" ToolTip="Adicionar vários itens" Click="AddShortcut"/>
+    <ScrollViewer x:Name="DockScroll" ClipToBounds="True" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" CanContentScroll="True" FocusVisualStyle="{x:Null}">
+     <ScrollViewer.Template>
+      <ControlTemplate TargetType="ScrollViewer">
+       <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" CanContentScroll="{TemplateBinding CanContentScroll}" ClipToBounds="True"/>
+      </ControlTemplate>
+     </ScrollViewer.Template>
+     <Grid ClipToBounds="False"><StackPanel x:Name="DockItems" ClipToBounds="False" Orientation="Horizontal" VerticalAlignment="Center"/><Canvas x:Name="DragOverlay" IsHitTestVisible="False" ClipToBounds="False"/></Grid>
+    </ScrollViewer>
+   </DockPanel>
+  </Border>
+ </Grid>
+</Window>

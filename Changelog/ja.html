@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>変更履歴 — Nocturne Dock</title>
+  <style>
+    :root { color-scheme: dark; --page:#0b1016; --panel:#111923; --edge:#253240; --text:#e7eef5; --muted:#a2b1bf; --accent:#5ba6ff; --soft:#18304b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; background:radial-gradient(ellipse at 50% -18%,#17304a 0,transparent 54%),var(--page); color:var(--text); font:15px/1.65 "Segoe UI",Arial,sans-serif; }
+    main { width:min(820px,calc(100% - 36px)); margin:48px auto; }
+    header { margin-bottom:26px; }
+    .eyebrow { margin:0 0 7px; color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(29px,5vw,42px); line-height:1.15; letter-spacing:-.035em; }
+    .intro { margin:12px 0 0; color:var(--muted); }
+    .release { position:relative; padding:25px 28px 27px; overflow:hidden; background:linear-gradient(145deg,rgba(24,36,50,.96),rgba(16,24,33,.98)); border:1px solid var(--edge); border-radius:16px; box-shadow:0 18px 48px rgba(0,0,0,.24); }
+    .release::before { position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(var(--accent),transparent 88%); content:""; }
+    .release-head { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; padding-bottom:17px; border-bottom:1px solid #293746; }
+    h2 { margin:0; font-size:23px; letter-spacing:-.02em; }
+    .badge { padding:3px 10px; color:#d9ebff; background:var(--soft); border:1px solid rgba(91,166,255,.28); border-radius:999px; font-size:12px; font-weight:600; }
+    ul { margin:16px 0 0; padding-left:21px; }
+    li { padding:5px 0 5px 3px; color:#d4dee8; }
+    li::marker { color:var(--accent); }
+    strong { color:#f2f7fc; font-weight:650; }
+    .back { display:inline-block; margin-top:18px; padding:8px 12px; color:#d9ebff; text-decoration:none; background:rgba(24,48,75,.75); border:1px solid rgba(91,166,255,.25); border-radius:8px; }
+    .back:hover,.back:focus-visible { outline:none; background:#203c59; border-color:rgba(91,166,255,.6); }
+    footer { margin:18px 2px 0; color:#718394; font-size:12px; }
+    @media(max-width:540px) { main { width:min(100% - 22px,820px); margin:24px auto; } .release { padding:20px 19px 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Nocturne Dock · 日本語</p>
+      <h1>変更履歴</h1>
+      <p class="intro">Nocturne Dock の更新内容と修正。</p>
+    </header>
+    <article class="release" aria-labelledby="version-1-0-0">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">1.0.0</span></div>
+      <section data-update="2026-10-27-multi-add-precise-remove">
+      <p><time datetime="2026-10-27">2026-10-27</time></p>
+      <ul>
+        <li>+ ボタンで複数のファイルやアプリを一度に選択でき、選択した順に Dock へ追加されます。「項目を追加」から専用の「デスクトップ」操作を削除しました。デスクトップ上のファイルやフォルダーは、選択ダイアログまたはドラッグ＆ドロップで追加できます。Dock の表示面の外でアイテムを離すと、サイズや向きに関係なく境界ですぐに削除されます。</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-primary-default-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>組み込みの既定値を、最新のメイン Dock 保存設定に合わせました。アイコンは 40 px、オフセットは 0% で、その他の現在の設定も維持されます。新しい Dock と「元の設定に戻す」には、設定ボタン、秒表示時計、+ を含み、個人用ショートカットとセパレーターを含まないこの既定値が使われます。既存 Dock は変更されず、複製は引き続き元の設定をコピーします。</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-current-default-order-and-pickers">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>現在の既定値を、最後に保存されたメイン Dock の設定に合わせました。新しい Dock と「元の設定に戻す」では、個人用ショートカット、セパレーター、モニター ID、画面座標を引き継ぎません。既存プロファイルと複製には影響しません。</li>
+        <li>手動バックアップの保存先が、アプリの backups フォルダーになりました。ファイル、フォルダー、デスクトップショートカット、空のアイコン、セパレーターは、システム専用項目の前に追加されます。設定は先頭、ゴミ箱は時計の前、時計は + の直前に配置されます。</li>
+        <li>「スタイル」タブを「一般」の直後に移動しました。色の項目名を「輪郭の色」に変更し、影と輪郭のカラーピッカーに個別の翻訳済みタイトルを付けました。</li>
+      </ul>
+      </section>
+
+      <section data-update="2026-10-25-dock-identity">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>Dock名が配置位置に合わせて自動更新されます。メインDockを削除または終了すると、コピーを含む残りのDockが自動的にその役割を引き継ぎます。翻訳された名前は開いている設定にも反映され、項目やファイル名を変更せずにプロファイルとバックアップに保存されます。</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-opacity-order">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>ラベルの不透明度設定を、影、下線、背景、背景の枠線の順に並べました。最後の項目は「ラベル背景の枠線の不透明度」です。</li></ul>
+      </section>
+      <section data-update="2026-10-25-defaults-backup">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>既定値を更新：アイコン40 px、ラベルの4つの不透明度50%、文字・枠線・影はテーマ色です。新しいDockと初期設定の復元に適用し、個人のショートカットは含めません。</li>
+        <li>完全バックアップはマニフェストバージョン2を使用し、メインプロファイル、登録情報、全設定項目、ショートカット、アイコンを保存します。復元時にパス、依存ファイル、ハッシュを確認し、書き込み失敗時は元に戻します。旧形式も引き続き利用できます。</li>
+        <li>設定、選択、確認ウィンドウの灰色のヘッダー帯を削除し、タイトル、ボタン、ドラッグ領域を保持しました。</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-backup-controls">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul><li>バックアップの時刻欄を半分の幅にし、角丸とテーマ色の選択・フォーカス表示を適用しました。4つのバックアップ・復元ボタンは、テーマ変更に対応する半透明のホバー背景を表示します。</li></ul>
+      </section>
+      <section data-update="2026-10-25">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>「情報」に GitHub、YouTube、Discord、Ko-fi の順でアイコン付きリンクを追加。翻訳されたヒントとテーマ色のホバー表示に対応。</li>
+        <li>10月25日承認の既定値：画面上部中央、不透明度30%、光彩＋バブル拡大25%、オーラなし。ホバーラベルは Yu Gothic UI Regular 12 pt、背景あり。設定、＋、秒付き時計を表示し、個人項目は含めません。新規 Dock はこの設定を使い、複製は元の設定を保持します。</li>
+        <li>Ctrl を押してデスクトップへドラッグしても元の項目と順序を維持。区切りはポインター下で淡く光り、アニメーション無効時は動きません。</li>
+        <li>ラベルが位置のオフセットと補正に即座に追従。背景と輪郭は独立し、項目を作り直さず既存のラベルへ効果を適用します。</li>
+        <li>README と AGENTS の案内をブラジルポルトガル語と英語で用意。12言語の変更履歴を更新。バックアップは設定全体、項目の全フィールド、ショートカット、カスタムアイコンを含みます。</li>
+      </ul>
+      </section>
+      <section data-update="2026-10-25-caption-refresh">
+      <p><time datetime="2026-10-25">2026-10-25</time></p>
+      <ul>
+        <li>テーマ変更時に、表示中の固定ラベルと一時ラベルのウィンドウを閉じたり点滅させたりせず、その場で色を更新します。</li>
+        <li>ラベル背景の不透明度を個別に0～100%で調整でき、リアルタイムに反映され、バックアップにも保存されます。この項目のない古いバックアップでは59%を使用します。新しい既定値はArial Regular約10.02 pt、背景オフです。</li>
+        <li>確認ダイアログを小型化して角を丸め、ヘッダーをドラッグ可能にしました。テーマにかかわらず、閉じるXは半透明の赤色です。</li>
+      </ul>
+      </section>
+      <p><time datetime="2026-10-24">2026-10-24</time></p>
+      <ul>
+        <li>ホバー効果は、なし、フラット拡大、バブル拡大、光彩、光彩＋各拡大の6種類です。通常時の不透明度を固定し、全体の明滅を防ぎます。オーラは独立した設定です。</li>
+        <li>新しい既定値：位置のずれ0%、フラット拡大、設定、＋、秒付き時計。個人用ショートカットと区切りは含みません。バックアップは全設定、起動モード、カスタムアイコン画像を含み、復元したプロファイルを保護します。</li>
+        <li>コンパクトなプロパティ画面に、暗いWindowsアイコン選択画面、プレビューのシングルクリック、ファイルのドロップ、戻る矢印を追加。通常・最小化・最大化の起動設定を保存します。</li>
+        <li>複製したDockのアイコンメニューからも、すべてのDockを終了できます。アイコン選択やバックアップ画面を含め、12言語の翻訳を確認しました。</li>
+        <li>Ctrl＋ドラッグでデスクトップにショートカットを作成すると、テーマ色の小さな四角が広がって消えます。削除時の煙は維持され、アニメーション無効時は両方の効果が停止します。</li>
+
+        <li><strong>配置:</strong> Ctrl + Shift を押しながら Dock を移動し、画面の端にスナップできます。位置、配置、間隔は設定にリアルタイムで反映されます。</li>
+        <li><strong>自動非表示:</strong> Dock が画面の四辺のいずれかに接している場合のみ動作します。自由な位置では表示されたままです。</li>
+        <li><strong>タスクバー:</strong> 画面の作業領域を尊重し、ホバー終了後にウィンドウの重なり順を戻します。</li>
+        <li><strong>アイコン:</strong> Ctrl + マウスホイールでより滑らかにサイズ変更でき、設定にもリアルタイムで反映されます。</li>
+        <li><strong>ラベル:</strong> ヒントの文字を単語ごとに折り返し、アイコンサイズに合わせて Dock の外側に表示します。</li>
+        <li><strong>スナッププレビュー:</strong> 対象の端と向きを認識し、Dock と同じサイズで表示します。</li>
+        <li><strong>ドラッグ:</strong> アイコンの応答性を改善し、移動後にプレビューやフォーカス状態を適切に解除します。</li>
+        <li><strong>時計と設定:</strong> 時計を削除すると「全般」の設定も更新され、X ボタンは選択した終了動作に従います。</li>
+        <li><strong>起動と既定値:</strong> 初回起動時に Windows の言語を検出し、承認済みの既定プロファイルを復元します。</li>
+        <li><strong>補助ファイル:</strong> 未使用のショートカットコピーを削除し、空の言語フォルダーをポータブル版に残しません。</li>
+        <li><strong>アイコンのプロパティ:</strong> アイコンのプレビューを見ながら、名前、リンク先、開始フォルダーを編集できます。</li>
+              <li>新しいバックアップにはハッシュ付きマニフェストが含まれます。復元前にプロファイルとアイコンを検証し、適用に失敗した場合は変更を元に戻します。以前のバックアップも引き続き利用でき、追加 Dock の復元時に他の登録は保持されます。</li>
+      </ul>
+    </article>
+    <a class="back" href="Changelog.html">‹ 言語を選択</a>
+    <footer>Nocturne Dock · Windows</footer>
+  </main>
+</body>
+</html>
+
