@@ -1,10 +1,11 @@
 # Build and local user data
-/bin/
-/obj/
+**/bin/
+**/obj/
 /.vs/
 /.idea/
 /portable/
 /work/
+/archive/
 
 # Local IDE state
 *.user
