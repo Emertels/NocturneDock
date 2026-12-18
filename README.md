@@ -37,7 +37,6 @@ Um aplicativo desktop moderno, ultraleve, totalmente portátil e de alta persona
 8. [Configurações Padrão de Fábrica](#-configurações-padrão-de-fábrica)
 9. [Como Executar (100% Portátil)](#-como-executar-100-portátil)
 10. [Compilação e Desenvolvimento](#-compilação-e-desenvolvimento)
-11. [Licença](#-licença)
 12. [Sobre o Autor](#-sobre-o-autor)
 
 ---
@@ -207,11 +206,6 @@ Instruções técnicas para desenvolvedores e agentes de IA: [Português (Brasil
 
 ---
 
-## 📄 Licença
-
-Distribuído sob a licença **MIT**. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
-
----
 
 ## 👨‍💻 Sobre o Autor
 
@@ -222,7 +216,7 @@ Entusiasta de tecnologia, informática, jogos, manutenção de sistemas e tradu�
 ### 🛠️ Projetos & Contribuições
 
 - [AI-Chat-Vault](https://github.com/Emertels/AI-Chat-Vault) — Backup portátil e recuperação de conversas locais de 20+ ferramentas e assistentes de IA.
-- [Antigravity — Tradução PT-BR](https://github.com/Emertels/Antigravity-Traducao-PTBR) — Localização completa do Google Antigravity Desktop para Português do Brasil.
+- [Antigravity — Tradução PT-BR](https://github.com/Emertels/Antigravity-Traducao-PTBR) — Localização completa do Antigravity para Português do Brasil.
 - [Codex Router — Tradução PT-BR](https://github.com/Emertels/CodexRouter-Traducao-PTBR) — Pacote de tradução e localização do Codex Router Control Center em PT-BR.
 - [Cursor AI — Tradução PT-BR](https://github.com/Emertels/Cursor-Traducao-PTBR) — Localização completa e profunda do Cursor AI para Português do Brasil.
 - [Devin AI — Tradução PT-BR](https://github.com/Emertels/Devin-Traducao-PTBR) — Tradução e localização completa do Devin Desktop para Português do Brasil.
