@@ -182,7 +182,7 @@ Ao criar um novo dock ou selecionar **Restaurar configurações originais**, o p
 
 ## 📦 Como Executar (100% Portátil)
 
-1. Acesse a página oficial de [Releases](https://github.com/Emertels/NocturneDock/releases).
+1. Acesse a página oficial de Releases do repositório.
 2. Baixe o pacote portátil `NocturneDock-1.1.0-win-x64.zip`.
 3. Extraia o conteúdo em uma pasta de sua preferência (ex: `C:\Programas\NocturneDock` ou em um Pen Drive).
 4. Execute `NocturneDock.exe`.

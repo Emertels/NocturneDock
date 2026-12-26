@@ -183,7 +183,7 @@ When creating a new dock or selecting **Restore original settings**, the clean d
 
 ## 📦 How to Run (100% Portable)
 
-1. Go to the official [Releases page](https://github.com/Emertels/NocturneDock/releases).
+1. Go to the repository's official Releases page.
 2. Download `NocturneDock-1.1.0-win-x64.zip`.
 3. Extract the ZIP into any directory (e.g. `C:\Programs\NocturneDock` or on a USB Drive).
 4. Launch `NocturneDock.exe`.
