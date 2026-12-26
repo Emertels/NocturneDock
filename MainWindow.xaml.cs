@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Collections.Concurrent;
 using System.IO;
 using System.Text;
 using System.Text.Json;
@@ -224,6 +225,12 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer hoverAnimationTimer = new() { Interval = TimeSpan.FromMilliseconds(16) };
     private long hoverLastTimestamp;
     private int hoverFocusedIndex = -1;
+    private bool initialRevealPending = true;
+    private int clockTickCount;
+    private bool refreshingRunningIndicators;
+    private static readonly ConcurrentDictionary<string, BitmapSource> appIconCache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, BitmapSource> imageFileCache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, string?> shortcutTargetCache = new(StringComparer.OrdinalIgnoreCase);
     private double hoverCrossBleed;
     private double hoverMainBleed;
     private double separatorMotionSpace;
@@ -492,7 +499,7 @@ public partial class MainWindow : Window
         ["Dock à direita"] = "Dock à direita",
         ["Dock superior"] = "Dock superior",
         ["Dock inferior"] = "Dock inferior",
-        ["Versão 1.0.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."] = "Versão 1.0.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas imediatamente.",
+        ["Versão 1.1.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."] = "Versão 1.1.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas imediatamente.",
         ["Preto"] = "Preto",
         ["Meia-Noite"] = "Meia-Noite",
         ["Ametista"] = "Ametista",
@@ -709,7 +716,7 @@ public partial class MainWindow : Window
         ["Dock à direita"] = ["Dock on the right", "Dock a la derecha", "Dock à droite", "Dock rechts", "Dock a destra", "右側の Dock", "右侧 Dock", "Док справа", "오른쪽 Dock"],
         ["Dock superior"] = ["Top dock", "Dock superior", "Dock supérieur", "Oberes Dock", "Dock superiore", "上部 Dock", "顶部 Dock", "Док сверху", "위쪽 Dock"],
         ["Dock inferior"] = ["Bottom dock", "Dock inferior", "Dock inférieur", "Unteres Dock", "Dock inferiore", "下部 Dock", "底部 Dock", "Док снизу", "아래쪽 Dock"],
-        ["Versão 1.0.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."] = ["Version 1.0.0 · Portable dock for Windows · Shortcuts, separators, themes, and multiple independent docks. · Changes apply immediately.", "Versión 1.0.0 · Dock portátil para Windows · Accesos directos, separadores, temas y varios docks independientes. · Los cambios se aplican al instante.", "Version 1.0.0 · Dock portable pour Windows · Raccourcis, séparateurs, thèmes et plusieurs docks indépendants. · Modifications appliquées immédiatement.", "Version 1.0.0 · Portables Dock für Windows · Verknüpfungen, Trennlinien, Designs und mehrere unabhängige Docks. · Änderungen werden sofort übernommen.", "Versione 1.0.0 · Dock portatile per Windows · Collegamenti, separatori, temi e dock indipendenti. · Le modifiche sono applicate subito.", "バージョン 1.0.0 · Windows 用ポータブル Dock · ショートカット、区切り、テーマ、複数の独立した Dock。· 変更はすぐに適用されます。", "版本 1.0.0 · Windows 便携 Dock · 快捷方式、分隔符、主题和多个独立 Dock。· 更改会立即应用。", "Версия 1.0.0 · Портативный док для Windows · Ярлыки, разделители, темы и несколько независимых доков. · Изменения применяются сразу.", "버전 1.0.0 · Windows용 포터블 Dock · 바로 가기, 구분선, 테마 및 여러 독립 Dock. · 변경 사항이 즉시 적용됩니다."],
+        ["Versão 1.1.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."] = ["Version 1.1.0 · Portable dock for Windows · Shortcuts, separators, themes, and multiple independent docks. · Changes apply immediately.", "Versión 1.1.0 · Dock portátil para Windows · Accesos directos, separadores, temas y varios docks independientes. · Los cambios se aplican al instante.", "Version 1.1.0 · Dock portable pour Windows · Raccourcis, séparateurs, thèmes et plusieurs docks indépendants. · Modifications appliquées immédiatement.", "Version 1.1.0 · Portables Dock für Windows · Verknüpfungen, Trennlinien, Designs und mehrere unabhängige Docks. · Änderungen werden sofort übernommen.", "Versione 1.1.0 · Dock portatile per Windows · Collegamenti, separatori, temi e dock indipendenti. · Le modifiche sono applicate subito.", "バージョン 1.1.0 · Windows 用ポータブル Dock · ショートカット、区切り、テーマ、複数の独立した Dock。· 変更はすぐに適用されます。", "版本 1.1.0 · Windows 便携 Dock · 快捷方式、分隔符、主题和多个独立 Dock。· 更改会立即应用。", "Версия 1.1.0 · Портативный док для Windows · Ярлыки, разделители, темы и несколько независимых доков. · Изменения применяются сразу.", "버전 1.1.0 · Windows용 포터블 Dock · 바로 가기, 구분선, 테마 및 여러 독립 Dock. · 변경 사항이 즉시 적용됩니다."],
         ["Dicas rápidas"] = ["Quick tips", "Consejos rápidos", "Conseils rapides", "Kurze Tipps", "Suggerimenti rapidi", "使い方のヒント", "快速提示", "Краткие советы", "빠른 팁"],
         ["Com o mouse sobre o dock, segure Ctrl e role para cima para aumentar os ícones e a barra, ou para baixo para diminuí-los."] = ["With the pointer over the dock, hold Ctrl and scroll up to enlarge the icons and dock, or scroll down to shrink them.", "Con el cursor sobre el dock, mantén Ctrl y desplaza hacia arriba para ampliar los iconos y la barra, o hacia abajo para reducirlos.", "Avec le pointeur sur le dock, maintenez Ctrl et faites défiler vers le haut pour agrandir les icônes et le dock, ou vers le bas pour les réduire.", "Bewegen Sie den Mauszeiger über das Dock, halten Sie Strg gedrückt und scrollen Sie nach oben, um Symbole und Dock zu vergrößern, oder nach unten, um sie zu verkleinern.", "Con il puntatore sul dock, tieni premuto Ctrl e scorri verso l’alto per ingrandire le icone e il dock, oppure verso il basso per ridurli.", "ポインターを Dock 上に置き、Ctrl を押しながら上にスクロールするとアイコンと Dock が大きくなり、下にスクロールすると小さくなります。", "将鼠标指针放在 Dock 上，按住 Ctrl 并向上滚动可放大图标和 Dock，向下滚动可缩小。", "Наведите указатель на док, удерживайте Ctrl и прокрутите вверх, чтобы увеличить значки и док, или вниз, чтобы уменьшить их.", "포인터를 Dock 위에 두고 Ctrl을 누른 채 위로 스크롤하면 아이콘과 Dock이 커지고, 아래로 스크롤하면 작아집니다."],
         ["Segure Ctrl + Shift e arraste qualquer parte do dock para movê-lo; solte perto de uma borda para encaixá-lo e mudar sua orientação."] = ["Hold Ctrl + Shift and drag anywhere on the dock to move it; release near an edge to snap it there and change its orientation.", "Mantén Ctrl + Shift y arrastra cualquier parte del dock para moverlo; suéltalo cerca de un borde para acoplarlo y cambiar su orientación.", "Maintenez Ctrl + Maj et faites glisser une partie du dock pour la déplacer ; relâchez près du bord pour l’ancrer et changer son orientation.", "Halte Strg + Umschalt gedrückt und ziehe einen beliebigen Teil des Docks; lasse es nahe einem Rand los, damit es einrastet und die Ausrichtung wechselt.", "Tieni premuti Ctrl + Maiusc e trascina una parte del dock; rilascialo vicino al bordo per agganciarlo e cambiarne l’orientamento.", "Ctrl + Shift を押しながら Dock のどこでもドラッグして移動します。端の近くで離すと吸着して向きが変わります。", "按住 Ctrl + Shift 并拖动 Dock 任意位置；在边缘附近松开即可吸附并改变方向。", "Удерживайте Ctrl + Shift и перетащите док; отпустите у края, чтобы закрепить и изменить ориентацию.", "Ctrl + Shift를 누른 채 Dock의 아무 곳이나 끌어 이동하세요. 가장자리에서 놓으면 방향이 바뀝니다."],
@@ -764,7 +771,7 @@ public partial class MainWindow : Window
             ["Dock à esquerda"] = "बाईं ओर डॉक", ["Dock à direita"] = "दाईं ओर डॉक", ["Dock superior"] = "ऊपर डॉक", ["Dock inferior"] = "नीचे डॉक",
             ["arraste para reposicionar · clique com o botão direito para opções"] = "स्थान बदलने के लिए खींचें · विकल्पों के लिए दायाँ क्लिक करें",
             ["Ícones do Windows ou arquivo manual."] = "Windows आइकन या फ़ाइल चुनें।", ["Arraste um ícone aqui para trocar."] = "बदलने के लिए आइकन यहाँ खींचें।",
-            ["Versão 1.0.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."] = "संस्करण 1.0.0 · Windows के लिए पोर्टेबल डॉक · शॉर्टकट, विभाजक, थीम और कई स्वतंत्र डॉक · बदलाव तुरंत लागू होते हैं।"
+            ["Versão 1.1.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."] = "संस्करण 1.1.0 · Windows के लिए पोर्टेबल डॉक · शॉर्टकट, विभाजक, थीम और कई स्वतंत्र डॉक · बदलाव तुरंत लागू होते हैं।"
         };
         foreach (var pair in hindi) HindiTranslations.TryAdd(pair.Key, pair.Value);
 
@@ -841,6 +848,7 @@ public partial class MainWindow : Window
         try { if (File.Exists(settingsFile)) settings = JsonSerializer.Deserialize<DockSettings>(File.ReadAllText(settingsFile)) ?? new(); }
         catch { settings = new(); }
         var freeDockOrientationMigrated = false;
+        var needsStartupSave = false;
         if (IsDockEdge(settings.Edge) && settings.FreeDockEdge != settings.Edge)
         {
             settings.FreeDockEdge = settings.Edge;
@@ -880,7 +888,7 @@ public partial class MainWindow : Window
         settings.LabelOpacity = Math.Clamp(settings.LabelOpacity, 0, 100);
         settings.LabelBackgroundOpacity = Math.Clamp(settings.LabelBackgroundOpacity, 0, 100);
         settings.LabelUnderlineOpacity = Math.Clamp(settings.LabelUnderlineOpacity, 0, 100);
-        if (freeDockOrientationMigrated || labelFontSizeWasClamped || dockThicknessWasClamped || labelOpacitiesWereClamped || duplicateCaptionModesWereNormalized) SaveSettings();
+        if (freeDockOrientationMigrated || labelFontSizeWasClamped || dockThicknessWasClamped || labelOpacitiesWereClamped || duplicateCaptionModesWereNormalized) needsStartupSave = true;
         settings.Magnification = Math.Clamp(settings.Magnification, 1, 3);
         settings.MagnificationScale = Math.Clamp(settings.MagnificationScale, 2, 10);
         settings.MagnificationSpeed = Math.Clamp(settings.MagnificationSpeed, 1, 100);
@@ -889,7 +897,7 @@ public partial class MainWindow : Window
             settings.HideTransitionMilliseconds = settings.VisibilityTransitionMilliseconds;
             settings.ShowTransitionMilliseconds = settings.VisibilityTransitionMilliseconds;
             settings.VisibilityTransitionMilliseconds = 0;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.Language == "Português do Brasil") settings.Language = "Português (Brasil)";
         var shortcutCacheChanged = false;
@@ -906,7 +914,7 @@ public partial class MainWindow : Window
             entry.ShortcutBackupPath = backup;
             shortcutCacheChanged = true;
         }
-        if (shortcutCacheChanged) SaveSettings();
+        if (shortcutCacheChanged) needsStartupSave = true;
         if (settings.ConfigurationVersion < 2)
         {
             settings.Theme = "Preto"; settings.IconSize = Math.Min(settings.IconSize, 34); settings.Opacity = Math.Min(settings.Opacity, .80); settings.ConfigurationVersion = 2;
@@ -914,24 +922,24 @@ public partial class MainWindow : Window
         if (settings.ConfigurationVersion < 3)
         {
             settings.ConfigurationVersion = 3;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 4)
         {
             settings.ItemSpacing = 0;
             settings.ConfigurationVersion = 4;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 5)
         {
             settings.ConfigurationVersion = 5;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 6)
         {
             settings.IconSize = Math.Min(settings.IconSize, 28);
             settings.ConfigurationVersion = 6;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 7)
         {
@@ -941,7 +949,7 @@ public partial class MainWindow : Window
                 && item.Name.Equals("Área de trabalho", StringComparison.OrdinalIgnoreCase)
                 && item.Path.Equals(desktop, StringComparison.OrdinalIgnoreCase));
             settings.ConfigurationVersion = 7;
-            SaveSettings();
+            needsStartupSave = true;
         }
         var normalizedTheme = settings.Theme switch
         {
@@ -955,12 +963,12 @@ public partial class MainWindow : Window
         {
             settings.Theme = normalizedTheme;
             settings.ConfigurationVersion = 8;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 9)
         {
             settings.ConfigurationVersion = 9;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 10)
         {
@@ -969,7 +977,7 @@ public partial class MainWindow : Window
             // value previously shown to the user.
             settings.VerticalCompensation = Math.Clamp(settings.VerticalCompensation + 10, -5, 95);
             settings.ConfigurationVersion = 10;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 11)
         {
@@ -977,17 +985,17 @@ public partial class MainWindow : Window
             // visibility when migrating, then manage it as a unique docklet.
             settings.ShowRecycleBin = settings.Entries.Any(entry => entry.DockletType == "Lixeira");
             settings.ConfigurationVersion = 11;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 12)
         {
             settings.ConfigurationVersion = 12;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 13)
         {
             settings.ConfigurationVersion = 13;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 14)
         {
@@ -997,7 +1005,7 @@ public partial class MainWindow : Window
             // independent controls from now on.
             settings.LabelUnderlineOpacity = settings.LabelBorderOpacity;
             settings.ConfigurationVersion = 14;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 15)
         {
@@ -1007,7 +1015,7 @@ public partial class MainWindow : Window
             var originalDefaultBorderColor = Color.FromRgb(91, 166, 255);
             settings.LabelBorderColorCustom = ParseLabelColor(settings.LabelBorderColor, originalDefaultBorderColor) != originalDefaultBorderColor;
             settings.ConfigurationVersion = 15;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 16)
         {
@@ -1016,7 +1024,7 @@ public partial class MainWindow : Window
             // keep any manually chosen color intact.
             settings.LabelShadowColorCustom = ParseLabelColor(settings.LabelShadowColor, Colors.Black) != Colors.Black;
             settings.ConfigurationVersion = 16;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 17)
         {
@@ -1025,7 +1033,7 @@ public partial class MainWindow : Window
             var originalDefaultLabelColor = Color.FromRgb(182, 202, 206);
             settings.LabelColorCustom = ParseLabelColor(settings.LabelColor, originalDefaultLabelColor) != originalDefaultLabelColor;
             settings.ConfigurationVersion = 17;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 18)
         {
@@ -1037,7 +1045,7 @@ public partial class MainWindow : Window
             settings.LabelColorCustom = storedLabelColor != originalDefaultLabelColor
                 && storedLabelColor != GetPalette().Accent;
             settings.ConfigurationVersion = 18;
-            SaveSettings();
+            needsStartupSave = true;
         }        if (settings.ConfigurationVersion < 19)
         {
             // A profile may have changed themes before this migration while
@@ -1055,7 +1063,7 @@ public partial class MainWindow : Window
             settings.LabelColorCustom = storedLabelColor != originalDefaultLabelColor
                 && !themeAccentColors.Contains(storedLabelColor);
             settings.ConfigurationVersion = 19;
-            SaveSettings();
+            needsStartupSave = true;
         }
         if (settings.ConfigurationVersion < 20)
         {
@@ -1063,39 +1071,50 @@ public partial class MainWindow : Window
             // appearance while making the new overall opacity backup-safe.
             settings.LabelOpacity = Math.Clamp(settings.LabelOpacity, 0, 100);
             settings.ConfigurationVersion = 20;
-            SaveSettings();
+            needsStartupSave = true;
         }
-        if (NormalizeSystemDockletEntries()) SaveSettings();
+        if (NormalizeSystemDockletEntries()) needsStartupSave = true;
+        if (needsStartupSave) SaveSettings();
         if (!File.Exists(settingsFile) && newProfileEdge is not null) settings.Edge = newProfileEdge;
         RefreshDockIdentity();
-        if (isPrimary)
-        {
-            LoadOtherDocks();
-            PruneShortcutCache();
-        }
         Topmost = settings.AlwaysOnTop;
-        ApplyAppearance(); ApplyStartupSetting(); RenderItems(); clockTimer.Start(); SetupTrayIcon();
-        // The initial window measurement can precede the first completed
-        // layout of the icon cells and running-state markers. Recalculate once
-        // after WPF has arranged the children so edge-aligned docks don't clip
-        // those visuals until the user manually repositions the dock.
-        Dispatcher.BeginInvoke(new Action(() =>
+        ApplyAppearance();
+        if (isPrimary) ApplyStartupSetting();
+        RenderItems();
+        UpdateLayout();
+        ApplyDockPosition(GetWorkArea(), IsDockVerticallyArranged, Math.Clamp(settings.DockThickness, 0, 5));
+        clockTimer.Start();
+        if (isPrimary) SetupTrayIcon();
+        var shouldStartHidden = isPrimary && startedByWindowsStartup && settings.StartHidden && (settings.ShowTrayIcon || !settings.ExitOnClose);
+        initialRevealPending = false;
+        if (shouldStartHidden)
         {
-            if (!IsLoaded) return;
-            ApplyAppearance();
-            RenderItems();
-        }), DispatcherPriority.ContextIdle);
-        ReconcileDockIdentities();
+            Opacity = 0;
+            Hide();
+        }
+        else if (!isHidden)
+        {
+            Opacity = 1;
+        }
         if (isPrimary)
         {
-            backupScheduleTimer.Start();
-            Dispatcher.BeginInvoke(new Action(RunScheduledBackupIfDue), System.Windows.Threading.DispatcherPriority.Background);
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (!IsLoaded) return;
+                LoadOtherDocks();
+                ReconcileDockIdentities();
+                backupScheduleTimer.Start();
+                Dispatcher.BeginInvoke(new Action(RunScheduledBackupIfDue), DispatcherPriority.Background);
+            }), DispatcherPriority.Loaded);
         }
-        if (isPrimary && startedByWindowsStartup && settings.StartHidden && (settings.ShowTrayIcon || !settings.ExitOnClose)) Hide();
+        else
+        {
+            ReconcileDockIdentities();
+        }
         if (IsAutoHideActive)
         {
             revealTimer.Start();
-            Dispatcher.BeginInvoke(() => { if (!Shell.IsMouseOver && !IsPointerNearRevealEdge()) HideDock(); }, System.Windows.Threading.DispatcherPriority.Background);
+            Dispatcher.BeginInvoke(() => { if (!Shell.IsMouseOver && !IsPointerNearRevealEdge()) HideDock(); }, DispatcherPriority.Background);
         }
     }
 
@@ -1933,7 +1952,7 @@ public partial class MainWindow : Window
     {
         RefreshDockIdentity();
         // Keep window opacity independent: only the dock surface uses this setting.
-        if (!isHidden) Opacity = 1;
+        if (!isHidden && !initialRevealPending) Opacity = 1;
         Topmost = settings.Layer == "Sempre acima";
         SynchronizeOpenCaptionZOrder();
         var palette = GetPalette();
@@ -4241,7 +4260,8 @@ public partial class MainWindow : Window
 
     private void RefreshRunningIndicators()
     {
-        if (runningIndicatorDots.Count == 0) return;
+        if (refreshingRunningIndicators || !settings.RunningIndicators || runningIndicatorDots.Count == 0) return;
+        refreshingRunningIndicators = true;
         var states = new Dictionary<string, RunningIndicatorState>(StringComparer.OrdinalIgnoreCase);
         void RecordState(Process process, RunningIndicatorState state)
         {
@@ -4301,6 +4321,7 @@ public partial class MainWindow : Window
             }
         }
         catch { }
+        finally { refreshingRunningIndicators = false; }
 
         foreach (var (entry, dot) in runningIndicatorDots)
         {
@@ -4428,12 +4449,18 @@ public partial class MainWindow : Window
     {
         try
         {
+            var originalCacheKey = BuildFileCacheKey(path, iconIndex, resourceSize);
+            if (originalCacheKey is not null && appIconCache.TryGetValue(originalCacheKey, out var cachedOriginal)) return cachedOriginal;
             if (System.IO.Path.GetExtension(path).Equals(".lnk", StringComparison.OrdinalIgnoreCase))
             {
                 // Store apps and web apps often have no filesystem TargetPath;
                 // their shortcut carries a standalone .ico in IconLocation.
                 var shortcutIcon = GetShortcutIconImage(path);
-                if (shortcutIcon is not null) return shortcutIcon;
+                if (shortcutIcon is not null)
+                {
+                    if (originalCacheKey is not null) appIconCache[originalCacheKey] = shortcutIcon;
+                    return shortcutIcon;
+                }
 
                 var target = ResolveShortcutTarget(path);
                 // Never ask the shell for the .lnk's own icon: that includes the
@@ -4447,22 +4474,51 @@ public partial class MainWindow : Window
             if (new[] { ".exe", ".dll", ".icl", ".cpl" }.Contains(extension, StringComparer.OrdinalIgnoreCase))
             {
                 var executableIcon = ExtractResourceIcon(path, iconIndex, resourceSize);
-                if (executableIcon is not null) return executableIcon;
+                if (executableIcon is not null)
+                {
+                    if (originalCacheKey is not null) appIconCache[originalCacheKey] = executableIcon;
+                    return executableIcon;
+                }
             }
             var shellImage = GetHighResolutionShellImage(path);
-            if (shellImage is not null) return shellImage;
+            if (shellImage is not null)
+            {
+                if (originalCacheKey is not null) appIconCache[originalCacheKey] = shellImage;
+                return shellImage;
+            }
             var info = new ShellFileInfo { DisplayName = string.Empty, TypeName = string.Empty };
             // Ask the shell for the target's native icon, including standard folder
             // artwork for directory shortcuts, without a shortcut-arrow overlay.
             if (SHGetFileInfo(path, 0, ref info, (uint)Marshal.SizeOf<ShellFileInfo>(), 0x100) == IntPtr.Zero || info.Icon == IntPtr.Zero) return null;
-            try { var source = Imaging.CreateBitmapSourceFromHIcon(info.Icon, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions()); source.Freeze(); return source; }
+            try
+            {
+                var source = Imaging.CreateBitmapSourceFromHIcon(info.Icon, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+                source.Freeze();
+                if (originalCacheKey is not null) appIconCache[originalCacheKey] = source;
+                return source;
+            }
             finally { DestroyIcon(info.Icon); }
+        }
+        catch { return null; }
+    }
+
+    private static string? BuildFileCacheKey(string path, int iconIndex = 0, int resourceSize = 0)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(path)) return null;
+            long ticks = File.Exists(path)
+                ? File.GetLastWriteTimeUtc(path).Ticks
+                : Directory.Exists(path) ? Directory.GetLastWriteTimeUtc(path).Ticks : -1;
+            return ticks < 0 ? null : $"{path}|{iconIndex}|{resourceSize}|{ticks}";
         }
         catch { return null; }
     }
 
     private static string? ResolveShortcutTarget(string shortcutPath)
     {
+        var cacheKey = BuildFileCacheKey(shortcutPath);
+        if (cacheKey is not null && shortcutTargetCache.TryGetValue(cacheKey, out var cachedTarget)) return cachedTarget;
         object? shell = null;
         object? shortcut = null;
         try
@@ -4474,7 +4530,9 @@ public partial class MainWindow : Window
             shortcut = shellType.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { shortcutPath });
             if (shortcut is null) return null;
             var target = shortcut.GetType().InvokeMember("TargetPath", BindingFlags.GetProperty, null, shortcut, null) as string;
-            return string.IsNullOrWhiteSpace(target) ? null : Environment.ExpandEnvironmentVariables(target);
+            var resolved = string.IsNullOrWhiteSpace(target) ? null : Environment.ExpandEnvironmentVariables(target);
+            if (cacheKey is not null) shortcutTargetCache[cacheKey] = resolved;
+            return resolved;
         }
         catch { return null; }
         finally
@@ -4661,6 +4719,8 @@ public partial class MainWindow : Window
     {
         try
         {
+            var cacheKey = BuildFileCacheKey(path);
+            if (cacheKey is not null && imageFileCache.TryGetValue(cacheKey, out var cachedImage)) return cachedImage;
             if (!File.Exists(path)) return null;
             if (System.IO.Path.GetExtension(path).Equals(".ico", StringComparison.OrdinalIgnoreCase))
             {
@@ -4669,9 +4729,12 @@ public partial class MainWindow : Window
                 var frame = decoder.Frames.OrderByDescending(candidate => candidate.PixelWidth * candidate.PixelHeight).FirstOrDefault();
                 if (frame is null) return null;
                 if (frame.CanFreeze) frame.Freeze();
+                if (cacheKey is not null) imageFileCache[cacheKey] = frame;
                 return frame;
             }
-            var image = new BitmapImage(); image.BeginInit(); image.CacheOption = BitmapCacheOption.OnLoad; image.UriSource = new Uri(path); image.EndInit(); image.Freeze(); return image;
+            var image = new BitmapImage(); image.BeginInit(); image.CacheOption = BitmapCacheOption.OnLoad; image.UriSource = new Uri(path); image.EndInit(); image.Freeze();
+            if (cacheKey is not null) imageFileCache[cacheKey] = image;
+            return image;
         }
         catch { return null; }
     }
@@ -8314,7 +8377,7 @@ public partial class MainWindow : Window
             if (!string.IsNullOrWhiteSpace(description)) panel.Children.Add(new TextBlock { Text = Translate(description), Tag = description, FontSize = 11, Foreground = new SolidColorBrush(Color.FromRgb(137, 153, 164)), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) });
         }
 
-        var general = Tab(tabs, "Geral"); general.Children.Add(new TextBlock { Text = $"{DockDisplayName.ToUpperInvariant()}  ·  1.0.0", Tag = "NOCTURNE_PROFILE_VERSION", FontSize = 16, Foreground = accent, Margin = new Thickness(0, 0, 0, 15) });
+        var general = Tab(tabs, "Geral"); general.Children.Add(new TextBlock { Text = $"{DockDisplayName.ToUpperInvariant()}  ·  1.1.0", Tag = "NOCTURNE_PROFILE_VERSION", FontSize = 16, Foreground = accent, Margin = new Thickness(0, 0, 0, 15) });
         Section(general, "Inicialização e dados");
         var language = Combo(general, "Idioma", SupportedLanguages, settings.Language, translateChoices: false);
         var startup = Check("Carregar na inicialização do Windows", settings.StartWithWindows); general.Children.Add(startup);
@@ -8593,7 +8656,7 @@ public partial class MainWindow : Window
         disableAnimations.Unchecked += (_, _) => hideTransition.IsEnabled = showTransition.IsEnabled = true;
 
         var about = Tab(tabs, "Sobre"); about.Children.Add(new TextBlock { Text = "NOCTURNE DOCK", FontSize = 24, Foreground = accent, Margin = new Thickness(0, 8, 0, 8) });
-        about.Children.Add(new TextBlock { Text = Translate("Versão 1.0.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."), Tag = "Versão 1.0.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora.", TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(Color.FromRgb(183, 195, 202)), LineHeight = 24 });
+        about.Children.Add(new TextBlock { Text = Translate("Versão 1.1.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."), Tag = "Versão 1.1.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora.", TextWrapping = TextWrapping.Wrap, Foreground = new SolidColorBrush(Color.FromRgb(183, 195, 202)), LineHeight = 24 });
         Section(about, "Dicas rápidas");
         void Tip(string key) => about.Children.Add(new TextBlock
         {
@@ -9237,7 +9300,8 @@ public partial class MainWindow : Window
     private void UpdateClockDocklets()
     {
         foreach (var label in FindVisualChildren<TextBlock>(DockItems).Where(t => t.Tag is DockEntry { DockletType: "Relógio" })) label.Text = GetClockText();
-        RefreshRunningIndicators();
+        clockTickCount++;
+        if (clockTickCount % 2 == 0) RefreshRunningIndicators();
     }
     private string GetClockText() => DateTime.Now.ToString(settings.ClockShowSeconds ? "HH:mm:ss" : "HH:mm");
     private static IEnumerable<T> FindVisualChildren<T>(DependencyObject parent) where T : DependencyObject

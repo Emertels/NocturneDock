@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -36,8 +36,20 @@
       <h1>변경 기록</h1>
       <p class="intro">Nocturne Dock 업데이트 및 수정 사항입니다.</p>
     </header>
-    <article class="release" aria-labelledby="version-1-0-0">
-      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">1.0.0</span></div>
+    <article class="release" aria-labelledby="version-1-1-0">
+      <div class="release-head"><h2 id="version-1-1-0">[1.1.0]</h2><span class="badge">1.1.0</span></div>
+      <section data-update="2026-12-20-v1-1-startup-perf">
+      <p><time datetime="2026-12-20">2026-12-20</time></p>
+      <ul>
+        <li><strong>시작 시 유령 아이콘 제거:</strong> 로드, 렌더링, 최종 배치가 끝날 때까지 창을 숨겨(<code>Opacity="0"</code>, <code>ShowActivated="False"</code>, <code>⚙</code>/<code>＋</code> 초기 숨김) 깜빡임을 방지합니다.</li>
+        <li><strong>더 빠르고 정확한 시작:</strong> 마이그레이션 저장을 1회로 병합하고 중복 렌더링을 제거했으며 보조 Dock은 기본 첫 프레임 이후 로드합니다.</li>
+        <li><strong>아이콘 및 바로 가기 캐시:</strong> 아이콘, 이미지, <code>.lnk</code> 대상 경로를 수정 시각 기준으로 메모리에 캐시합니다.</li>
+        <li><strong>백그라운드 부하 감소:</strong> <code>RefreshRunningIndicators</code> 재진입 방지 및 2초 주기화, 중복 실행 감지를 이벤트 기반으로 전환했습니다.</li>
+      </ul>
+      </section>
+    </article>
+    <article class="release" aria-labelledby="version-1-0-0" style="margin-top:20px;">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2></div>
       <section data-update="2026-10-27-multi-add-precise-remove">
       <p><time datetime="2026-10-27">2026-10-27</time></p>
       <ul>

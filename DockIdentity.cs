@@ -74,7 +74,7 @@ public partial class MainWindow
         dialog.Title = $"{Translate("Configurações do")} {DockDisplayName}";
         if (settingsTitleText is not null) settingsTitleText.Text = dialog.Title;
         foreach (var heading in FindVisualChildren<TextBlock>(dialog).Where(text => Equals(text.Tag, "NOCTURNE_PROFILE_VERSION")))
-            heading.Text = $"{DockDisplayName.ToUpperInvariant()}  ·  1.0.0";
+            heading.Text = $"{DockDisplayName.ToUpperInvariant()}  ·  1.1.0";
     }
 
     private static void ReconcileDockIdentities(MainWindow? retired = null)
@@ -89,10 +89,13 @@ public partial class MainWindow
         {
             var shouldBePrimary = ReferenceEquals(dock, primary);
             var roleChanged = dock.isPrimary != shouldBePrimary;
+            var expectedName = dock.GetDockIdentityName(false);
+            var identityChanged = roleChanged || dock.settings.IsPrimaryDock != shouldBePrimary || dock.settings.ProfileName != expectedName;
             dock.isPrimary = shouldBePrimary;
             dock.RefreshDockIdentity();
-            dock.SaveDockManifest(Path.GetFileName(dock.settingsFile));
-            dock.SaveSettings();
+            var profileFileName = Path.GetFileName(dock.settingsFile);
+            dock.SaveDockManifest(profileFileName);
+            if (identityChanged) dock.SaveSettings();
             if (!roleChanged) continue;
             dock.SetupTrayIcon();
             if (shouldBePrimary)

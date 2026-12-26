@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -36,8 +36,20 @@
       <h1>История изменений</h1>
       <p class="intro">Обновления и исправления Nocturne Dock.</p>
     </header>
-    <article class="release" aria-labelledby="version-1-0-0">
-      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">1.0.0</span></div>
+    <article class="release" aria-labelledby="version-1-1-0">
+      <div class="release-head"><h2 id="version-1-1-0">[1.1.0]</h2><span class="badge">1.1.0</span></div>
+      <section data-update="2026-12-20-v1-1-startup-perf">
+      <p><time datetime="2026-12-20">2026-12-20</time></p>
+      <ul>
+        <li><strong>Запуск без фантомных иконок:</strong> Окно запускается невидимым (<code>Opacity="0"</code>, <code>ShowActivated="False"</code>, кнопки <code>⚙</code>/<code>＋</code> скрыты) до завершения загрузки, рендера и позиционирования.</li>
+        <li><strong>Более быстрый и точный запуск:</strong> Миграции объединены в одну запись, удалён двойной стартовый рендер, вторичные доки загружаются после первого кадра основного.</li>
+        <li><strong>Кэш иконок и ярлыков:</strong> Иконки, изображения и цели <code>.lnk</code> кэшируются в памяти с проверкой времени изменения.</li>
+        <li><strong>Меньше фоновой нагрузки:</strong> <code>RefreshRunningIndicators</code> защищён от повторного входа и обновляется раз в 2 с; обнаружение повторного запуска переведено на события.</li>
+      </ul>
+      </section>
+    </article>
+    <article class="release" aria-labelledby="version-1-0-0" style="margin-top:20px;">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2></div>
       <section data-update="2026-10-27-multi-add-precise-remove">
       <p><time datetime="2026-10-27">2026-10-27</time></p>
       <ul>

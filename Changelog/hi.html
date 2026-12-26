@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="hi">
 <head>
   <meta charset="utf-8">
@@ -36,8 +36,20 @@
       <h1>बदलाव का इतिहास</h1>
       <p class="intro">Nocturne Dock के नए बदलाव और सुधार।</p>
     </header>
-    <article class="release" aria-labelledby="version-1-0-0">
-      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">1.0.0</span></div>
+    <article class="release" aria-labelledby="version-1-1-0">
+      <div class="release-head"><h2 id="version-1-1-0">[1.1.0]</h2><span class="badge">1.1.0</span></div>
+      <section data-update="2026-12-20-v1-1-startup-perf">
+      <p><time datetime="2026-12-20">2026-12-20</time></p>
+      <ul>
+        <li><strong>स्टार्टअप पर घोस्ट आइकन से छुटकारा:</strong> लोड, रेंडर और अंतिम स्थिति तय होने तक विंडो अदृश्य रहती है (<code>Opacity="0"</code>, <code>ShowActivated="False"</code>, <code>⚙</code>/<code>＋</code> आरंभ में छिपे)।</li>
+        <li><strong>तेज़ और सटीक स्टार्टअप:</strong> माइग्रेशन एक बार में सेव होते हैं, दोहरी रेंडरिंग हटाई गई, और सेकेंडरी डॉक पहले फ़्रेम के बाद खुलते हैं।</li>
+        <li><strong>आइकन और शॉर्टकट कैश:</strong> आइकन, इमेज और <code>.lnk</code> लक्ष्य फ़ाइल के संशोधन समय के साथ मेमोरी में कैश होते हैं।</li>
+        <li><strong>कम बैकग्राउंड लोड:</strong> <code>RefreshRunningIndicators</code> अब 2 सेकंड में री-एंट्रेंसी सुरक्षा के साथ चलता है; दूसरी इंस्टेंस का पता इवेंट से लगता है।</li>
+      </ul>
+      </section>
+    </article>
+    <article class="release" aria-labelledby="version-1-0-0" style="margin-top:20px;">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2></div>
       <section data-update="2026-10-27-multi-add-precise-remove">
       <p><time datetime="2026-10-27">2026-10-27</time></p>
       <ul>

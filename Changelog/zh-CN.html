@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -36,8 +36,20 @@
       <h1>更新日志</h1>
       <p class="intro">Nocturne Dock 的更新与修复。</p>
     </header>
-    <article class="release" aria-labelledby="version-1-0-0">
-      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">1.0.0</span></div>
+    <article class="release" aria-labelledby="version-1-1-0">
+      <div class="release-head"><h2 id="version-1-1-0">[1.1.0]</h2><span class="badge">1.1.0</span></div>
+      <section data-update="2026-12-20-v1-1-startup-perf">
+      <p><time datetime="2026-12-20">2026-12-20</time></p>
+      <ul>
+        <li><strong>消除启动幽灵图标:</strong> 窗口在完成加载、渲染和最终定位前保持不可见（<code>Opacity="0"</code>、<code>ShowActivated="False"</code>，<code>⚙</code>/<code>＋</code> 初始隐藏），避免桌面闪烁。</li>
+        <li><strong>更快更精准的启动:</strong> 配置迁移合并为单次写入，移除重复初始渲染，次要 Dock 延迟到主 Dock 首帧后加载，并减少冗余保存。</li>
+        <li><strong>图标与快捷方式缓存:</strong> 提取的图标、图片与 <code>.lnk</code> 目标按文件修改时间进行内存缓存。</li>
+        <li><strong>降低后台开销:</strong> <code>RefreshRunningIndicators</code> 增加重入保护并改为每 2 秒刷新；第二实例唤醒改为事件驱动。</li>
+      </ul>
+      </section>
+    </article>
+    <article class="release" aria-labelledby="version-1-0-0" style="margin-top:20px;">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2></div>
       <section data-update="2026-10-27-multi-add-precise-remove">
       <p><time datetime="2026-10-27">2026-10-27</time></p>
       <ul>

@@ -4,7 +4,7 @@
   <a href="README.md">🇧🇷 Português</a> | <b>🇺🇸 English</b> | <a href="Changelog.html">🌐 Changelog in 12 languages</a>
 </p>
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-blue.svg)](https://github.com/Emertels/NocturneDock/releases)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg)](https://github.com/Emertels/NocturneDock/releases)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20%28x64%29-0078D6.svg)](https://www.microsoft.com/windows)
 [![Framework](https://img.shields.io/badge/Framework-.NET%209%20%7C%20WPF-512BD4.svg)](https://dotnet.microsoft.com/)
 [![License](https://img.shields.io/badge/License-MIT-brightgreen.svg)](LICENSE)
@@ -172,12 +172,19 @@ When creating a new dock or selecting **Restore original settings**, the clean d
 - **Style:** Sapphire theme, compact rectangle, 20% dock opacity, 1% soft border, hover captions in Arial Bold (~10 pt).
 - **Backups:** Automatic daily backups at 12:00, saving all docks with 10 copies kept in `Backups/`.
 
+### ✨ What's New in 1.1.0
+
+- **Zero ghost-icon startup:** The window starts hidden (`Opacity="0"` with action buttons initially collapsed) until profile loading, icon rendering, layout, and exact positioning finish, eliminating the floating `⚙` and `＋` flash on the desktop.
+- **Faster, more precise startup:** Profile migrations are batched into a single write, duplicate startup rendering passes were removed, secondary docks load after the primary dock's first frame, and identity reconciliation only writes when state actually changes.
+- **In-memory icon and shortcut cache:** Extracted icons (`GetAppIcon`), images (`GetImage`), and `.lnk` target resolution (`ResolveShortcutTarget`) are cached in memory and invalidated by file last-write timestamp.
+- **Lower idle overhead:** `RefreshRunningIndicators` is re-entrancy guarded and throttled to every 2 seconds; second-instance wakeups now use `ThreadPool.RegisterWaitForSingleObject` instead of 200 ms polling.
+
 ---
 
 ## 📦 How to Run (100% Portable)
 
 1. Go to the official [Releases page](https://github.com/Emertels/NocturneDock/releases).
-2. Download `NocturneDock-1.0.0-win-x64.zip`.
+2. Download `NocturneDock-1.1.0-win-x64.zip`.
 3. Extract the ZIP into any directory (e.g. `C:\Programs\NocturneDock` or on a USB Drive).
 4. Launch `NocturneDock.exe`.
 5. Enjoy! The app is fully self-contained and does not require a separate .NET runtime installation.

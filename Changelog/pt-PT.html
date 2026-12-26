@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
@@ -36,8 +36,20 @@
       <h1>Registo de alterações</h1>
       <p class="intro">Novidades e correcções do Nocturne Dock.</p>
     </header>
-    <article class="release" aria-labelledby="version-1-0-0">
-      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">Versão actual</span></div>
+    <article class="release" aria-labelledby="version-1-1-0">
+      <div class="release-head"><h2 id="version-1-1-0">[1.1.0]</h2><span class="badge">Versão actual</span></div>
+      <section data-update="2026-12-20-v1-1-startup-perf">
+      <p><time datetime="2026-12-20">2026-12-20</time></p>
+      <ul>
+        <li><strong>Arranque sem ícones fantasma:</strong> A janela inicia invisível (<code>Opacity="0"</code>, <code>ShowActivated="False"</code> e botões <code>⚙</code>/<code>＋</code> ocultos inicialmente) até concluir carregamento, renderização e posicionamento final.</li>
+        <li><strong>Arranque mais rápido e preciso:</strong> Migrações agrupadas numa única gravação, remoção da renderização duplicada, abertura diferida dos docks secundários e reconciliação de identidade sem gravações desnecessárias.</li>
+        <li><strong>Cache de ícones e atalhos:</strong> Ícones extraídos, imagens e destinos <code>.lnk</code> ficam em cache em memória validado pela data de modificação.</li>
+        <li><strong>Menor carga em segundo plano:</strong> <code>RefreshRunningIndicators</code> protegido contra reentrância e reduzido para cada 2 s; deteção de segunda instância orientada a eventos.</li>
+      </ul>
+      </section>
+    </article>
+    <article class="release" aria-labelledby="version-1-0-0" style="margin-top:20px;">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2></div>
       <section data-update="2026-10-27-multi-add-precise-remove">
       <p><time datetime="2026-10-27">2026-10-27</time></p>
       <ul>

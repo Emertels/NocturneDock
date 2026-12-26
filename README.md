@@ -4,7 +4,7 @@
   <b>🇧🇷 Português</b> | <a href="README.en.md">🇺🇸 English</a> | <a href="Changelog.html">🌐 Histórico em 12 idiomas</a>
 </p>
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-blue.svg)](https://github.com/Emertels/NocturneDock/releases)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg)](https://github.com/Emertels/NocturneDock/releases)
 [![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%20%2F%2011%20%28x64%29-0078D6.svg)](https://www.microsoft.com/windows)
 [![Framework](https://img.shields.io/badge/Framework-.NET%209%20%7C%20WPF-512BD4.svg)](https://dotnet.microsoft.com/)
 [![Licença](https://img.shields.io/badge/Licença-MIT-brightgreen.svg)](LICENSE)
@@ -171,12 +171,19 @@ Ao criar um novo dock ou selecionar **Restaurar configurações originais**, o p
 - **Estilo:** Tema Safira, retângulo compacto, opacidade 20%, borda suave a 1%, legendas temporárias em Arial Negrito (~10 pt).
 - **Backups:** Automáticos diariamente às 12:00, salvando todos os docks com retenção de 10 cópias em `Backups/`.
 
+### ✨ Novidades da versão 1.1.0
+
+- **Inicialização sem flash fantasma:** A janela inicia invisível (`Opacity="0"` / botões de ação ocultos) até concluir o carregamento do perfil, renderização dos ícones e posicionamento final, eliminando o aparecimento rápido dos ícones `⚙` e `＋` flutuando na área de trabalho.
+- **Inicialização mais rápida e precisa:** Migrações do perfil agrupadas em uma única gravação, eliminação da renderização duplicada na abertura, carregamento adiado dos docks secundários e reconciliação de identidade que só regrava arquivos quando há alteração real.
+- **Cache de ícones e atalhos:** Ícones extraídos (`GetAppIcon`), imagens (`GetImage`) e destinos `.lnk` (`ResolveShortcutTarget`) passam a usar cache em memória validado pela data de modificação do arquivo.
+- **Menos uso de CPU em segundo plano:** `RefreshRunningIndicators` protegido contra reentrância e reduzido para atualização a cada 2 segundos; detecção de segunda instância migrada de polling (`200 ms`) para `ThreadPool.RegisterWaitForSingleObject` instantâneo.
+
 ---
 
 ## 📦 Como Executar (100% Portátil)
 
 1. Acesse a página oficial de [Releases](https://github.com/Emertels/NocturneDock/releases).
-2. Baixe o pacote portátil `NocturneDock-1.0.0-win-x64.zip`.
+2. Baixe o pacote portátil `NocturneDock-1.1.0-win-x64.zip`.
 3. Extraia o conteúdo em uma pasta de sua preferência (ex: `C:\Programas\NocturneDock` ou em um Pen Drive).
 4. Execute `NocturneDock.exe`.
 5. Pronto! O aplicativo é totalmente autocontido e não requer a instalação prévia de runtimes adicionais do .NET.

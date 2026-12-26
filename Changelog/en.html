@@ -36,8 +36,20 @@
       <h1>Change history</h1>
       <p class="intro">Latest updates and fixes for Nocturne Dock.</p>
     </header>
-    <article class="release" aria-labelledby="version-1-0-0">
-      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">Current version</span></div>
+    <article class="release" aria-labelledby="version-1-1-0">
+      <div class="release-head"><h2 id="version-1-1-0">[1.1.0]</h2><span class="badge">Current version</span></div>
+      <section data-update="2026-12-20-v1-1-startup-perf">
+      <p><time datetime="2026-12-20">2026-12-20</time></p>
+      <ul>
+        <li><strong>Zero ghost-icon startup:</strong> The dock window now starts invisible (<code>Opacity="0"</code>, <code>ShowActivated="False"</code>, and action buttons <code>⚙</code>/<code>＋</code> initially collapsed) until loading, rendering, and final positioning finish, eliminating the floating button flash on the desktop.</li>
+        <li><strong>Faster, more precise startup:</strong> Profile migrations are batched into a single write, duplicate startup rendering passes were removed, secondary docks open after the primary dock's first frame, and identity reconciliation only saves when state actually changes.</li>
+        <li><strong>Icon and shortcut cache:</strong> Extracted icons, images, and <code>.lnk</code> target resolution now use an in-memory cache keyed by file last-write timestamp.</li>
+        <li><strong>Lower background overhead:</strong> <code>RefreshRunningIndicators</code> is re-entrancy guarded and runs every 2 seconds; second-instance detection moved from polling to event-driven <code>RegisterWaitForSingleObject</code>.</li>
+      </ul>
+      </section>
+    </article>
+    <article class="release" aria-labelledby="version-1-0-0" style="margin-top:20px;">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2></div>
       <section data-update="2026-10-27-multi-add-precise-remove">
       <p><time datetime="2026-10-27">2026-10-27</time></p>
       <ul>

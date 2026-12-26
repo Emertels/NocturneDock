@@ -1,6 +1,8 @@
+using System;
+using System.Linq;
+using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
-using System.Threading;
 
 namespace NocturneDock;
 
@@ -8,7 +10,7 @@ public partial class App : System.Windows.Application
 {
     private static Mutex? instanceMutex;
     private static EventWaitHandle? secondLaunchSignal;
-    private DispatcherTimer? secondLaunchPoller;
+    private RegisteredWaitHandle? secondLaunchWaitHandle;
     private static bool ownsMutex;
 
     private void Application_Startup(object sender, StartupEventArgs e)
@@ -26,21 +28,25 @@ public partial class App : System.Windows.Application
         var main = new MainWindow(startHiddenFromWindows);
         MainWindow = main;
         main.Show();
-        secondLaunchPoller = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
-        secondLaunchPoller.Tick += (_, _) =>
-        {
-            try
+        secondLaunchWaitHandle = ThreadPool.RegisterWaitForSingleObject(
+            secondLaunchSignal,
+            (_, timedOut) =>
             {
-                if (secondLaunchSignal.WaitOne(0) && MainWindow is MainWindow current) current.RevealFromSecondLaunch();
-            }
-            catch (ObjectDisposedException) { secondLaunchPoller.Stop(); }
-        };
-        secondLaunchPoller.Start();
+                if (timedOut) return;
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (MainWindow is MainWindow current) current.RevealFromSecondLaunch();
+                }), DispatcherPriority.Normal);
+            },
+            null,
+            Timeout.Infinite,
+            executeOnlyOnce: false);
     }
 
     protected override void OnExit(ExitEventArgs e)
     {
-        secondLaunchPoller?.Stop();
+        secondLaunchWaitHandle?.Unregister(null);
+        secondLaunchWaitHandle = null;
         secondLaunchSignal?.Dispose();
         if (ownsMutex) instanceMutex?.ReleaseMutex();
         instanceMutex?.Dispose();

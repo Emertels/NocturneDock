@@ -36,8 +36,20 @@
       <h1>Histórico de alterações</h1>
       <p class="intro">Novidades e correções do Nocturne Dock.</p>
     </header>
-    <article class="release" aria-labelledby="version-1-0-0">
-      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2><span class="badge">Versão atual</span></div>
+    <article class="release" aria-labelledby="version-1-1-0">
+      <div class="release-head"><h2 id="version-1-1-0">[1.1.0]</h2><span class="badge">Versão atual</span></div>
+      <section data-update="2026-12-20-v1-1-startup-perf">
+      <p><time datetime="2026-12-20">2026-12-20</time></p>
+      <ul>
+        <li><strong>Inicialização sem ícones fantasma:</strong> A janela do Dock agora inicia invisível (<code>Opacity="0"</code>, <code>ShowActivated="False"</code> e botões <code>⚙</code> e <code>＋</code> inicialmente ocultos) até concluir carregamento, renderização e posicionamento final, evitando que os botões apareçam flutuando na área de trabalho ao abrir.</li>
+        <li><strong>Inicialização mais rápida e precisa:</strong> Migrações do perfil foram agrupadas em uma única gravação, a renderização duplicada na abertura foi removida, docks secundários abrem após o primeiro quadro do dock principal e a reconciliação de identidade só salva quando algo realmente muda.</li>
+        <li><strong>Cache de ícones e atalhos:</strong> Ícones extraídos, imagens e destinos de atalhos <code>.lnk</code> passam a usar cache em memória invalidado automaticamente pela data de modificação do arquivo.</li>
+        <li><strong>Menor uso de CPU em segundo plano:</strong> <code>RefreshRunningIndicators</code> recebeu proteção contra reentrância e passou a atualizar a cada 2 segundos; a detecção de segunda instância passou a usar espera orientada a eventos (<code>RegisterWaitForSingleObject</code>) em vez de polling.</li>
+      </ul>
+      </section>
+    </article>
+    <article class="release" aria-labelledby="version-1-0-0" style="margin-top:20px;">
+      <div class="release-head"><h2 id="version-1-0-0">[1.0.0]</h2></div>
       <section data-update="2026-10-27-multi-add-precise-remove">
       <p><time datetime="2026-10-27">2026-10-27</time></p>
       <ul>

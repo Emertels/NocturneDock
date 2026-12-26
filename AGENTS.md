@@ -74,6 +74,14 @@ Português (Brasil) · [English](AGENTS.en.md)
 - Separadores têm realce leve na cor do tema somente sob o cursor. Com animações desativadas, nenhum deslocamento de bolha é permitido; o realce estático não move o separador. Arrastar para fora preserva a remoção com fumacinha.
 - Fundo e contorno de legenda são independentes. Atualize essas opções e os demais efeitos diretamente nas legendas existentes, sem RenderItems a cada clique.
 
+## Inicialização e desempenho (v1.1.0)
+
+- Mantenha `Opacity="0"`, `ShowActivated="False"` e `SettingsButton`/`AddButton` inicialmente `Collapsed` em `MainWindow.xaml`. `ApplyAppearance()` não pode definir `Opacity = 1` enquanto `initialRevealPending` for `true`; só revele a janela após `RenderItems()`, `UpdateLayout()` e `ApplyDockPosition(...)`.
+- Em `Window_Loaded`, agrupe todas as migrações em `needsStartupSave` e grave o JSON uma única vez ao final. Carregue docks secundários em `DispatcherPriority.Loaded` após o primeiro quadro do principal, e só chame `ApplyStartupSetting()` / `SetupTrayIcon()` no dock primário.
+- Em `DockIdentity.cs`, `ReconcileDockIdentities()` só deve chamar `SaveSettings()` quando a identidade ou papel realmente mudar.
+- Preserve os caches em memória validados por `LastWriteTimeUtc` (`appIconCache`, `imageFileCache`, `shortcutTargetCache`) e o guard de reentrância de `RefreshRunningIndicators()`, atualizado a cada 2 s pelo `clockTimer`.
+- Em `App.xaml.cs`, use `ThreadPool.RegisterWaitForSingleObject` no `EventWaitHandle` de segunda instância em vez de `DispatcherTimer` polling.
+
 ```powershell
 dotnet build NocturneDock.csproj -c Release --no-restore
 dotnet publish NocturneDock.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o portable

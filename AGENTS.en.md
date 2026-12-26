@@ -75,6 +75,14 @@
 - Keep README.md/README.en.md and AGENTS.md/AGENTS.en.md equivalent. Update HTML changelogs in all twelve languages without deleting history or presenting older defaults as current.
 - The About tab ends with GitHub, YouTube, Discord, and Ko-fi in that order. Preserve URLs, vector icons, translated tooltips, translucent hover, and live theme updates.
 
+## Startup and performance (v1.1.0)
+
+- Keep `Opacity="0"`, `ShowActivated="False"`, and `SettingsButton`/`AddButton` initially `Collapsed` in `MainWindow.xaml`. `ApplyAppearance()` must not set `Opacity = 1` while `initialRevealPending` is `true`; reveal only after `RenderItems()`, `UpdateLayout()`, and `ApplyDockPosition(...)`.
+- In `Window_Loaded`, batch all profile migrations behind `needsStartupSave` and write JSON once at the end. Defer secondary dock loading to `DispatcherPriority.Loaded` after the primary dock's first frame, and only call `ApplyStartupSetting()` / `SetupTrayIcon()` on the primary dock.
+- In `DockIdentity.cs`, `ReconcileDockIdentities()` should only call `SaveSettings()` when identity or primary role actually changed.
+- Preserve the `LastWriteTimeUtc`-keyed in-memory caches (`appIconCache`, `imageFileCache`, `shortcutTargetCache`) and the re-entrancy guard in `RefreshRunningIndicators()`, throttled to every 2 s by `clockTimer`.
+- In `App.xaml.cs`, keep `ThreadPool.RegisterWaitForSingleObject` on the second-launch `EventWaitHandle` instead of `DispatcherTimer` polling.
+
 ```powershell
 dotnet build NocturneDock.csproj -c Release --no-restore
 dotnet publish NocturneDock.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o portable

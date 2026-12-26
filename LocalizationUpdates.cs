@@ -89,7 +89,7 @@ public partial class MainWindow
         HindiTranslations["Dock à direita"] = "दाईं ओर Dock";
         HindiTranslations["Dock superior"] = "ऊपर Dock";
         HindiTranslations["Dock inferior"] = "नीचे Dock";
-        HindiTranslations["Versão 1.0.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."] = "संस्करण 1.0.0 · Windows के लिए पोर्टेबल Dock · शॉर्टकट, विभाजक, थीम और कई स्वतंत्र Dock · बदलाव तुरंत लागू होते हैं।";
+        HindiTranslations["Versão 1.1.0 · Dock portátil para Windows · Atalhos, separadores, temas e vários docks independentes. · As opções são aplicadas na hora."] = "संस्करण 1.1.0 · Windows के लिए पोर्टेबल Dock · शॉर्टकट, विभाजक, थीम और कई स्वतंत्र Dock · बदलाव तुरंत लागू होते हैं।";
         HindiTranslations["Executar"] = "चलाएँ";
         HindiTranslations["Minimizado"] = "न्यूनतम आकार में";
         HindiTranslations["Maximizado"] = "अधिकतम आकार में";
